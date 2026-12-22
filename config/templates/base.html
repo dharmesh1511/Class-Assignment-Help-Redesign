@@ -44,6 +44,12 @@
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'customer:profile' %}">Profile</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'contact:contact_us' %}">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'adminpanel:dashboard' %}">Admin Panel</a>
+                        </li>
                     </ul>
                     <div class="d-flex flex-wrap gap-2 mt-2 mt-lg-0">
                         <a href="{% url 'customer:login' %}" class="btn btn-sm btn-outline-light px-3">Login</a>
@@ -62,10 +68,12 @@
     <footer class="site-footer mt-auto">
         <div class="container-fluid px-3 px-lg-4 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
             <p class="mb-0 small">© 2026 Class Assignment Help</p>
-            <div class="d-flex gap-3 small">
+            <div class="d-flex flex-wrap gap-3 small">
                 <a href="{% url 'home' %}" class="footer-link">Home</a>
                 <a href="{% url 'customer:dashboard' %}" class="footer-link">Dashboard</a>
                 <a href="{% url 'orders:order_list' %}" class="footer-link">Orders</a>
+                <a href="{% url 'contact:contact_us' %}" class="footer-link">Contact</a>
+                <a href="{% url 'adminpanel:dashboard' %}" class="footer-link">Admin Panel</a>
             </div>
         </div>
     </footer>

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment List | Class Assignment Help{% endblock %}
+
+{% block main_class %}p-0{% endblock %}
+
+{% block content %}
+<div class="admin-shell">
+    {% include 'includes/admin_sidebar.html' with active_page='payment_list' %}
+
+    <div class="admin-workspace">
+        {% include 'includes/admin_topbar.html' with page_title='Payment List' page_subtitle='All sample payment transactions (static Week 1 preview)' %}
+
+        <div class="admin-content">
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h1 class="h4 fw-bold text-dark mb-1">Payment Transactions</h1>
+                    <p class="small text-muted mb-0">No Razorpay or live payment gateway is integrated in Week 1.</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'payments:payment_status' %}" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-activity me-1"></i>Status Tracker
+                    </a>
+                    <a href="{% url 'adminpanel:payments' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-speedometer2 me-1"></i>Admin Payments
+                    </a>
+                </div>
+            </div>
+
+            <!-- Filter & Search -->
+            <div class="panel-card mb-4 py-3">
+                <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+                    <div class="d-flex flex-wrap gap-2 table-filter-group" data-table-id="paymentsListTable">
+                        <button type="button" class="filter-pill active" data-filter="all">
+                            All <span class="filter-count">{{ summary.counts.all }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="paid">
+                            Paid <span class="filter-count">{{ summary.counts.paid }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="pending">
+                            Pending <span class="filter-count">{{ summary.counts.pending }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="failed">
+                            Failed <span class="filter-count">{{ summary.counts.failed }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="refunded">
+                            Refunded <span class="filter-count">{{ summary.counts.refunded }}</span>
+                        </button>
+                    </div>
+                    <div class="order-search-wrap">
+                        <i class="bi bi-search order-search-icon"></i>
+                        <input type="search" class="form-control form-control-sm order-search-input table-search-input"
+                               data-table-id="paymentsListTable" placeholder="Search payment, order, or customer..." aria-label="Search payments">
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card p-0 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table panel-table align-middle mb-0" id="paymentsListTable">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Payment ID</th>
+                                <th>Order ID</th>
+                                <th>Customer Information</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Transaction Date</th>
+                                <th>Status</th>
+                                <th class="text-end pe-4">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for payment in payments %}
+                            <tr class="filterable-row"
+                                data-status="{{ payment.status_key }}"
+                                data-search="{{ payment.id|lower }} {{ payment.order_id|lower }} {{ payment.customer_name|lower }} {{ payment.customer_email|lower }} {{ payment.method|lower }}">
+                                <td class="ps-4">
+                                    <a href="{% url 'payments:payment_detail' payment.id %}" class="order-id-pill text-decoration-none">
+                                        {{ payment.id }}
+                                    </a>
+                                </td>
+                                <td>
+                                    <a href="{% url 'orders:order_detail' payment.order_id %}" class="fw-medium text-decoration-none">
+                                        {{ payment.order_id }}
+                                    </a>
+                                </td>
+                                <td>
+                                    <div class="fw-semibold text-dark small">{{ payment.customer_name }}</div>
+                                    <div class="text-muted" style="font-size: 0.76rem;">{{ payment.customer_email }} · {{ payment.customer_id }}</div>
+                                </td>
+                                <td class="fw-bold text-dark text-nowrap">{{ payment.amount }}</td>
+                                <td class="small text-secondary text-nowrap">{{ payment.method }}</td>
+                                <td class="small text-secondary text-nowrap">{{ payment.transaction_date }}</td>
+                                <td>
+                                    <span class="status-badge status-{{ payment.status_key }}">
+                                        <span class="status-dot"></span>{{ payment.status }}
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a href="{% url 'payments:payment_detail' payment.id %}" class="btn btn-sm btn-outline-primary text-nowrap">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel-card-footer d-flex flex-wrap justify-content-between gap-2 small text-muted">
+                    <span class="table-count-label" data-table-id="paymentsListTable">Showing {{ payments|length }} of {{ payments|length }} records</span>
+                    <span>Static dummy data · Week 1 structure</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

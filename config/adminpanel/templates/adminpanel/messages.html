@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Contact Messages | Admin Panel{% endblock %}
+
+{% block main_class %}p-0{% endblock %}
+
+{% block content %}
+<div class="admin-shell">
+    {% include 'includes/admin_sidebar.html' with active_page='messages' %}
+
+    <div class="admin-workspace">
+        {% include 'includes/admin_topbar.html' with page_title='Manage Contact Messages' page_subtitle='Review and track incoming student inquiries' %}
+
+        <div class="admin-content">
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h1 class="h4 fw-bold text-dark mb-1">Contact Messages</h1>
+                    <p class="small text-muted mb-0">Central inbox preview for website contact submissions.</p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'contact:contact_us' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-envelope-plus me-1"></i>Contact Us Form
+                    </a>
+                    <a href="{% url 'contact:message_list' %}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-envelope-paper me-1"></i>Messages Module
+                    </a>
+                </div>
+            </div>
+
+            <!-- Filter & Search -->
+            <div class="panel-card mb-4 py-3">
+                <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div class="d-flex flex-wrap gap-2 table-filter-group" data-table-id="adminMessagesTable">
+                        <button type="button" class="filter-pill active" data-filter="all">
+                            All <span class="filter-count">{{ counts.all }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="new">
+                            New <span class="filter-count">{{ counts.new }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="replied">
+                            Replied <span class="filter-count">{{ counts.replied }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="closed">
+                            Closed <span class="filter-count">{{ counts.closed }}</span>
+                        </button>
+                    </div>
+                    <div class="order-search-wrap">
+                        <i class="bi bi-search order-search-icon"></i>
+                        <input type="search" class="form-control form-control-sm order-search-input table-search-input"
+                               data-table-id="adminMessagesTable" placeholder="Search sender or subject..." aria-label="Search messages">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Table -->
+            <div class="panel-card p-0 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table panel-table align-middle mb-0" id="adminMessagesTable">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">ID</th>
+                                <th>Sender</th>
+                                <th>Subject</th>
+                                <th>Submitted</th>
+                                <th>Status</th>
+                                <th class="text-end pe-4">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for msg in messages %}
+                            <tr class="filterable-row"
+                                data-status="{{ msg.status_key }}"
+                                data-search="{{ msg.id|lower }} {{ msg.name|lower }} {{ msg.email|lower }} {{ msg.subject|lower }}">
+                                <td class="ps-4"><span class="order-id-pill">{{ msg.id }}</span></td>
+                                <td>
+                                    <div class="fw-semibold text-dark small">{{ msg.name }}</div>
+                                    <div class="text-muted" style="font-size: 0.76rem;">{{ msg.email }}</div>
+                                </td>
+                                <td>
+                                    <div class="fw-medium text-dark small">{{ msg.subject }}</div>
+                                    <div class="text-muted text-truncate" style="max-width: 300px; font-size: 0.78rem;">{{ msg.message }}</div>
+                                </td>
+                                <td class="small text-secondary text-nowrap">{{ msg.date_short }}</td>
+                                <td>
+                                    <span class="status-badge status-{{ msg.status_key }}">
+                                        <span class="status-dot"></span>{{ msg.status }}
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a href="{% url 'contact:message_detail' msg.id %}" class="btn btn-sm btn-outline-primary text-nowrap">Read</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel-card-footer d-flex flex-wrap justify-content-between gap-2 small text-muted">
+                    <span class="table-count-label" data-table-id="adminMessagesTable">Showing {{ messages|length }} of {{ messages|length }} records</span>
+                    <span>Week 1 Static Preview</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

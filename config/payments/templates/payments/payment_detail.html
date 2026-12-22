@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment {{ payment.id }} | Class Assignment Help{% endblock %}
+
+{% block main_class %}p-0{% endblock %}
+
+{% block content %}
+<div class="admin-shell">
+    {% include 'includes/admin_sidebar.html' with active_page='payment_list' %}
+
+    <div class="admin-workspace">
+        {% include 'includes/admin_topbar.html' with page_title='Payment Detail' page_subtitle='Transaction summary and customer receipt preview' %}
+
+        <div class="admin-content">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb small mb-0">
+                    <li class="breadcrumb-item"><a href="{% url 'adminpanel:dashboard' %}" class="text-decoration-none">Admin</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'payments:payment_list' %}" class="text-decoration-none">Payments</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">{{ payment.id }}</li>
+                </ol>
+            </nav>
+
+            <!-- Top Header Card -->
+            <div class="panel-card mb-4">
+                <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                            <span class="order-id-pill">{{ payment.id }}</span>
+                            <span class="status-badge status-{{ payment.status_key }}">
+                                <span class="status-dot"></span>{{ payment.status }}
+                            </span>
+                        </div>
+                        <h1 class="h3 fw-bold text-dark mb-1">{{ payment.amount }}</h1>
+                        <p class="small text-muted mb-0">Transaction Date: {{ payment.transaction_date }} · Ref: {{ payment.reference }}</p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{% url 'payments:payment_status' %}?payment_id={{ payment.id }}" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-activity me-1"></i>Track Status
+                        </a>
+                        <a href="{% url 'payments:payment_list' %}" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-arrow-left me-1"></i>All Payments
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-12 col-lg-7">
+                    <div class="panel-card h-100">
+                        <h2 class="h5 fw-semibold text-dark mb-3">Transaction Details</h2>
+                        <div class="summary-list small">
+                            <div class="summary-row">
+                                <span class="text-muted">Payment ID</span>
+                                <span class="fw-semibold text-dark">{{ payment.id }}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="text-muted">Order ID</span>
+                                <a href="{% url 'orders:order_detail' payment.order_id %}" class="fw-semibold text-decoration-none">{{ payment.order_id }}</a>
+                            </div>
+                            <div class="summary-row">
+                                <span class="text-muted">Reference Number</span>
+                                <span class="fw-medium text-dark font-monospace">{{ payment.reference }}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="text-muted">Payment Amount</span>
+                                <span class="fw-bold text-primary fs-6">{{ payment.amount }}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="text-muted">Payment Method</span>
+                                <span class="fw-medium text-dark">{{ payment.method }} ({{ payment.method_detail }})</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="text-muted">Payment Status</span>
+                                <span class="status-badge status-{{ payment.status_key }}">
+                                    <span class="status-dot"></span>{{ payment.status }}
+                                </span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="text-muted">Transaction Date</span>
+                                <span class="fw-medium text-dark">{{ payment.transaction_date }}</span>
+                            </div>
+                            <div class="summary-row border-0">
+                                <span class="text-muted">Notes</span>
+                                <span class="text-secondary text-end">{{ payment.notes }}</span>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-light border small text-muted mt-4 mb-0 d-flex align-items-center gap-2">
+                            <i class="bi bi-info-circle text-primary"></i>
+                            <span>Week 1 static dummy data. Real payment gateway integration (e.g., Razorpay) is intentionally deferred.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-5 d-flex flex-column gap-4">
+                    <div class="panel-card">
+                        <h2 class="h5 fw-semibold text-dark mb-3">Customer Information</h2>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="panel-avatar">{{ payment.customer_name|slice:":2"|upper }}</div>
+                            <div>
+                                <div class="fw-semibold text-dark">{{ payment.customer_name }}</div>
+                                <div class="small text-muted">{{ payment.customer_email }}</div>
+                            </div>
+                        </div>
+                        <div class="summary-list small">
+                            <div class="summary-row">
+                                <span class="text-muted">Customer ID</span>
+                                <span class="fw-medium text-dark">{{ payment.customer_id }}</span>
+                            </div>
+                            <div class="summary-row border-0">
+                                <span class="text-muted">Linked Order</span>
+                                <a href="{% url 'orders:order_detail' payment.order_id %}" class="fw-semibold text-decoration-none">View {{ payment.order_id }}</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-card bg-primary-subtle border-0">
+                        <h3 class="h6 fw-semibold text-dark mb-1">Quick Navigation</h3>
+                        <p class="small text-secondary mb-3">Inspect related pages in the admin console.</p>
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'orders:order_detail' payment.order_id %}" class="btn btn-primary btn-sm">Open Linked Order</a>
+                            <a href="{% url 'adminpanel:payments' %}" class="btn btn-light btn-sm border">Back to Manage Payments</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

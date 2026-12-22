@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Orders | Admin Panel{% endblock %}
+
+{% block main_class %}p-0{% endblock %}
+
+{% block content %}
+<div class="admin-shell">
+    {% include 'includes/admin_sidebar.html' with active_page='orders' %}
+
+    <div class="admin-workspace">
+        {% include 'includes/admin_topbar.html' with page_title='Manage Orders' page_subtitle='Monitor assignment status, deadlines, and customer orders' %}
+
+        <div class="admin-content">
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h1 class="h4 fw-bold text-dark mb-1">Orders</h1>
+                    <p class="small text-muted mb-0">Track all student assignment orders across the platform.</p>
+                </div>
+                <a href="{% url 'adminpanel:dashboard' %}" class="btn btn-outline-secondary btn-sm align-self-start">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+                </a>
+            </div>
+
+            <!-- Filter & Search -->
+            <div class="panel-card mb-4 py-3">
+                <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+                    <div class="d-flex flex-wrap gap-2 table-filter-group" data-table-id="adminOrdersTable">
+                        <button type="button" class="filter-pill active" data-filter="all">
+                            All <span class="filter-count">{{ counts.all }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="in-progress">
+                            In Progress <span class="filter-count">{{ counts.in_progress }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="pending">
+                            Pending Review <span class="filter-count">{{ counts.pending }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="revision">
+                            Revision <span class="filter-count">{{ counts.revision }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="completed">
+                            Completed <span class="filter-count">{{ counts.completed }}</span>
+                        </button>
+                    </div>
+                    <div class="order-search-wrap">
+                        <i class="bi bi-search order-search-icon"></i>
+                        <input type="search" class="form-control form-control-sm order-search-input table-search-input"
+                               data-table-id="adminOrdersTable" placeholder="Search ID, title, or student..." aria-label="Search orders">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="panel-card p-0 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table panel-table align-middle mb-0" id="adminOrdersTable">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Order ID</th>
+                                <th>Assignment</th>
+                                <th>Customer</th>
+                                <th>Deadline</th>
+                                <th>Est. Amount</th>
+                                <th>Status</th>
+                                <th class="text-end pe-4">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr class="filterable-row"
+                                data-status="{{ order.status_key }}"
+                                data-search="{{ order.id|lower }} {{ order.title|lower }} {{ order.subject|lower }} {{ order.customer_name|lower }}">
+                                <td class="ps-4"><span class="order-id-pill">{{ order.id }}</span></td>
+                                <td>
+                                    <div class="fw-semibold text-dark">{{ order.title }}</div>
+                                    <div class="small text-muted">{{ order.subject }} · {{ order.pages }} pages</div>
+                                </td>
+                                <td class="small text-secondary text-nowrap">{{ order.customer_name }}</td>
+                                <td class="small text-secondary text-nowrap"><i class="bi bi-calendar3 me-1"></i>{{ order.deadline }}</td>
+                                <td class="fw-semibold text-dark text-nowrap">{{ order.estimate }}</td>
+                                <td>
+                                    <span class="status-badge status-{{ order.status_key }}">
+                                        <span class="status-dot"></span>{{ order.status }}
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a href="{% url 'orders:order_detail' order.id %}" class="btn btn-sm btn-outline-primary text-nowrap">Details</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel-card-footer d-flex flex-wrap justify-content-between gap-2 small text-muted">
+                    <span class="table-count-label" data-table-id="adminOrdersTable">Showing {{ orders|length }} of {{ orders|length }} records</span>
+                    <span>Week 1 Static Preview</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

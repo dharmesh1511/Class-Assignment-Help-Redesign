@@ -82,4 +82,48 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         }
     }
+
+    // Reusable filter & search for Admin / Payments / Contact tables
+    document.querySelectorAll(".table-filter-group").forEach(function (group) {
+        const tableId = group.getAttribute("data-table-id");
+        const table = document.getElementById(tableId);
+        if (!table) return;
+
+        const tableRows = Array.from(table.querySelectorAll(".filterable-row"));
+        const searchBox = document.querySelector('.table-search-input[data-table-id="' + tableId + '"]');
+        const label = document.querySelector('.table-count-label[data-table-id="' + tableId + '"]');
+        let selectedStatus = "all";
+
+        function applyTableFilter() {
+            const q = searchBox ? searchBox.value.trim().toLowerCase() : "";
+            let shown = 0;
+
+            tableRows.forEach(function (row) {
+                const status = row.getAttribute("data-status") || "";
+                const hay = row.getAttribute("data-search") || "";
+                const ok = (selectedStatus === "all" || status === selectedStatus) && (!q || hay.includes(q));
+                row.classList.toggle("d-none", !ok);
+                if (ok) shown += 1;
+            });
+
+            if (label) {
+                label.textContent = "Showing " + shown + " of " + tableRows.length + " records";
+            }
+        }
+
+        group.querySelectorAll(".filter-pill").forEach(function (pill) {
+            pill.addEventListener("click", function () {
+                group.querySelectorAll(".filter-pill").forEach(function (p) {
+                    p.classList.remove("active");
+                });
+                pill.classList.add("active");
+                selectedStatus = pill.getAttribute("data-filter") || "all";
+                applyTableFilter();
+            });
+        });
+
+        if (searchBox) {
+            searchBox.addEventListener("input", applyTableFilter);
+        }
+    });
 });

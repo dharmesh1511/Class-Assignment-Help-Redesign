@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Status | Class Assignment Help{% endblock %}
+
+{% block main_class %}p-0{% endblock %}
+
+{% block content %}
+<div class="admin-shell">
+    {% include 'includes/admin_sidebar.html' with active_page='payment_status' %}
+
+    <div class="admin-workspace">
+        {% include 'includes/admin_topbar.html' with page_title='Payment Status' page_subtitle='Check transaction status breakdown and sample lookup' %}
+
+        <div class="admin-content">
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h1 class="h4 fw-bold text-dark mb-1">Payment Status Overview</h1>
+                    <p class="small text-muted mb-0">Inspect status counts and check any sample transaction ID below.</p>
+                </div>
+                <a href="{% url 'payments:payment_list' %}" class="btn btn-outline-secondary btn-sm align-self-start">
+                    <i class="bi bi-arrow-left me-1"></i>Payment List
+                </a>
+            </div>
+
+            <!-- Status Breakdown Cards -->
+            <div class="row g-3 g-xl-4 mb-4">
+                <div class="col-6 col-xl-3">
+                    <div class="panel-card stat-card h-100">
+                        <div class="stat-label">Paid</div>
+                        <div class="stat-value text-success">{{ summary.counts.paid }}</div>
+                        <div class="stat-hint">{{ summary.paid_total }} ({{ summary.paid_pct }}%)</div>
+                        <div class="progress mt-2" style="height: 6px;">
+                            <div class="progress-bar bg-success" style="width: {{ summary.paid_pct }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="panel-card stat-card h-100">
+                        <div class="stat-label">Pending</div>
+                        <div class="stat-value text-warning">{{ summary.counts.pending }}</div>
+                        <div class="stat-hint">{{ summary.pending_total }} ({{ summary.pending_pct }}%)</div>
+                        <div class="progress mt-2" style="height: 6px;">
+                            <div class="progress-bar bg-warning" style="width: {{ summary.pending_pct }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="panel-card stat-card h-100">
+                        <div class="stat-label">Failed</div>
+                        <div class="stat-value text-danger">{{ summary.counts.failed }}</div>
+                        <div class="stat-hint">{{ summary.failed_total }} ({{ summary.failed_pct }}%)</div>
+                        <div class="progress mt-2" style="height: 6px;">
+                            <div class="progress-bar bg-danger" style="width: {{ summary.failed_pct }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-xl-3">
+                    <div class="panel-card stat-card h-100">
+                        <div class="stat-label">Refunded</div>
+                        <div class="stat-value text-secondary">{{ summary.counts.refunded }}</div>
+                        <div class="stat-hint">{{ summary.refunded_total }} ({{ summary.refunded_pct }}%)</div>
+                        <div class="progress mt-2" style="height: 6px;">
+                            <div class="progress-bar bg-secondary" style="width: {{ summary.refunded_pct }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lookup Form & Selected Status Card -->
+            <div class="row g-4">
+                <div class="col-12 col-lg-5">
+                    <div class="panel-card h-100">
+                        <h2 class="h5 fw-semibold text-dark mb-1">Check Transaction Status</h2>
+                        <p class="small text-muted mb-3">Select or enter a sample Payment ID (e.g. <code>PAY-301</code> – <code>PAY-306</code>).</p>
+
+                        <form method="get" action="{% url 'payments:payment_status' %}" class="mb-4">
+                            <div class="input-group">
+                                <input type="text" name="payment_id" class="form-control"
+                                       placeholder="Enter Payment ID (e.g. PAY-301)" value="{{ searched_id }}">
+                                <button class="btn btn-primary" type="submit">Check</button>
+                            </div>
+                        </form>
+
+                        <div class="small text-muted fw-semibold mb-2">Quick Select</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for p in payments %}
+                            <a href="{% url 'payments:payment_status' %}?payment_id={{ p.id }}"
+                               class="btn btn-sm {% if selected_payment and selected_payment.id == p.id %}btn-primary{% else %}btn-light border{% endif %}">
+                                {{ p.id }}
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-7">
+                    <div class="panel-card h-100">
+                        {% if selected_payment %}
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 pb-3 border-bottom">
+                            <div>
+                                <div class="small text-muted">Selected Transaction</div>
+                                <h2 class="h4 fw-bold text-dark mb-0">{{ selected_payment.id }} · {{ selected_payment.amount }}</h2>
+                            </div>
+                            <span class="status-badge status-{{ selected_payment.status_key }} fs-6 py-2 px-3">
+                                <span class="status-dot"></span>{{ selected_payment.status }}
+                            </span>
+                        </div>
+
+                        <div class="summary-list small mb-3">
+                            <div class="summary-row">
+                                <span class="text-muted">Order ID</span>
+                                <a href="{% url 'orders:order_detail' selected_payment.order_id %}" class="fw-semibold text-decoration-none">{{ selected_payment.order_id }}</a>
+                            </div>
+                            <div class="summary-row">
+                                <span class="text-muted">Customer</span>
+                                <span class="fw-medium text-dark">{{ selected_payment.customer_name }} ({{ selected_payment.customer_email }})</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="text-muted">Payment Method</span>
+                                <span class="fw-medium text-dark">{{ selected_payment.method }} — {{ selected_payment.method_detail }}</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="text-muted">Transaction Date</span>
+                                <span class="fw-medium text-dark">{{ selected_payment.transaction_date }}</span>
+                            </div>
+                            <div class="summary-row border-0">
+                                <span class="text-muted">Status Note</span>
+                                <span class="text-secondary text-end">{{ selected_payment.notes }}</span>
+                            </div>
+                        </div>
+
+                        <a href="{% url 'payments:payment_detail' selected_payment.id %}" class="btn btn-primary btn-sm">
+                            Open Full Payment Detail <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-search fs-1 text-muted d-block mb-2"></i>
+                            <h2 class="h5 fw-semibold text-dark mb-1">No matching payment found</h2>
+                            <p class="small text-muted mb-3">No static record matched "{{ searched_id }}". Try one of the quick select IDs.</p>
+                            <a href="{% url 'payments:payment_status' %}" class="btn btn-outline-primary btn-sm">Reset Lookup</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

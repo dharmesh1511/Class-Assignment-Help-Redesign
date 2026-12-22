@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Customers | Admin Panel{% endblock %}
+
+{% block main_class %}p-0{% endblock %}
+
+{% block content %}
+<div class="admin-shell">
+    {% include 'includes/admin_sidebar.html' with active_page='customers' %}
+
+    <div class="admin-workspace">
+        {% include 'includes/admin_topbar.html' with page_title='Manage Customers' page_subtitle='Directory of registered student accounts' %}
+
+        <div class="admin-content">
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h1 class="h4 fw-bold text-dark mb-1">Customers</h1>
+                    <p class="small text-muted mb-0">Review student accounts, academic levels, and order activity.</p>
+                </div>
+                <a href="{% url 'adminpanel:dashboard' %}" class="btn btn-outline-secondary btn-sm align-self-start">
+                    <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+                </a>
+            </div>
+
+            <!-- Filter & Search -->
+            <div class="panel-card mb-4 py-3">
+                <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div class="d-flex flex-wrap gap-2 table-filter-group" data-table-id="customersTable">
+                        <button type="button" class="filter-pill active" data-filter="all">
+                            All <span class="filter-count">{{ counts.all }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="active">
+                            Active <span class="filter-count">{{ counts.active }}</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-filter="inactive">
+                            Inactive <span class="filter-count">{{ counts.inactive }}</span>
+                        </button>
+                    </div>
+                    <div class="order-search-wrap">
+                        <i class="bi bi-search order-search-icon"></i>
+                        <input type="search" class="form-control form-control-sm order-search-input table-search-input"
+                               data-table-id="customersTable" placeholder="Search name, ID, or email..." aria-label="Search customers">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Table -->
+            <div class="panel-card p-0 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table panel-table align-middle mb-0" id="customersTable">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Student ID</th>
+                                <th>Customer</th>
+                                <th>Academic Level</th>
+                                <th>Institution</th>
+                                <th>Orders</th>
+                                <th>Joined</th>
+                                <th>Status</th>
+                                <th class="text-end pe-4">Profile</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for customer in customers %}
+                            <tr class="filterable-row"
+                                data-status="{{ customer.status_key }}"
+                                data-search="{{ customer.id|lower }} {{ customer.name|lower }} {{ customer.email|lower }} {{ customer.university|lower }}">
+                                <td class="ps-4"><span class="order-id-pill">{{ customer.id }}</span></td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="panel-avatar-sm">{{ customer.initials }}</span>
+                                        <div>
+                                            <div class="fw-semibold text-dark small">{{ customer.name }}</div>
+                                            <div class="text-muted" style="font-size: 0.78rem;">{{ customer.email }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="small text-secondary text-nowrap">{{ customer.level }}</td>
+                                <td class="small text-secondary">{{ customer.university }}</td>
+                                <td class="fw-semibold text-dark">{{ customer.orders_count }}</td>
+                                <td class="small text-secondary text-nowrap">{{ customer.joined }}</td>
+                                <td>
+                                    <span class="status-badge status-{{ customer.status_key }}">
+                                        <span class="status-dot"></span>{{ customer.status }}
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a href="{% url 'customer:profile' %}" class="btn btn-sm btn-outline-primary text-nowrap">View</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel-card-footer d-flex flex-wrap justify-content-between gap-2 small text-muted">
+                    <span class="table-count-label" data-table-id="customersTable">Showing {{ customers|length }} of {{ customers|length }} records</span>
+                    <span>Week 1 Static Preview</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

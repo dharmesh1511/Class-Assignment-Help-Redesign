@@ -1,0 +1,149 @@
+{% with active=active_page|default:'' %}
+<aside class="admin-sidebar d-none d-lg-flex flex-column">
+    <div class="admin-sidebar-brand mb-4">
+        <a href="{% url 'adminpanel:dashboard' %}" class="d-flex align-items-center gap-2 text-decoration-none">
+            <span class="admin-brand-icon"><i class="bi bi-shield-check"></i></span>
+            <div>
+                <div class="fw-bold text-white lh-sm" style="font-size: 0.95rem;">Admin Panel</div>
+                <div class="admin-brand-sub">Class Assignment Help</div>
+            </div>
+        </a>
+    </div>
+
+    <div class="admin-nav-label">Management</div>
+    <nav class="nav flex-column gap-1 mb-4" aria-label="Admin panel navigation">
+        <a href="{% url 'adminpanel:dashboard' %}"
+           class="admin-nav-link {% if active == 'dashboard' %}active{% endif %}">
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="{% url 'adminpanel:customers' %}"
+           class="admin-nav-link {% if active == 'customers' %}active{% endif %}">
+            <i class="bi bi-people"></i>
+            <span>Manage Customers</span>
+        </a>
+        <a href="{% url 'adminpanel:orders' %}"
+           class="admin-nav-link {% if active == 'orders' %}active{% endif %}">
+            <i class="bi bi-journal-text"></i>
+            <span>Manage Orders</span>
+        </a>
+        <a href="{% url 'adminpanel:payments' %}"
+           class="admin-nav-link {% if active == 'payments' %}active{% endif %}">
+            <i class="bi bi-credit-card"></i>
+            <span>Manage Payments</span>
+        </a>
+        <a href="{% url 'adminpanel:messages' %}"
+           class="admin-nav-link {% if active == 'messages' %}active{% endif %}">
+            <i class="bi bi-chat-left-text"></i>
+            <span>Contact Messages</span>
+        </a>
+    </nav>
+
+    <div class="admin-nav-label">Module Pages</div>
+    <nav class="nav flex-column gap-1 mb-4" aria-label="Module navigation">
+        <a href="{% url 'payments:payment_list' %}"
+           class="admin-nav-link {% if active == 'payment_list' %}active{% endif %}">
+            <i class="bi bi-receipt"></i>
+            <span>Payment List</span>
+        </a>
+        <a href="{% url 'payments:payment_status' %}"
+           class="admin-nav-link {% if active == 'payment_status' %}active{% endif %}">
+            <i class="bi bi-activity"></i>
+            <span>Payment Status</span>
+        </a>
+        <a href="{% url 'contact:message_list' %}"
+           class="admin-nav-link {% if active == 'contact_messages' %}active{% endif %}">
+            <i class="bi bi-envelope-paper"></i>
+            <span>Messages List</span>
+        </a>
+        <a href="{% url 'contact:contact_us' %}" class="admin-nav-link">
+            <i class="bi bi-envelope-plus"></i>
+            <span>Contact Us Page</span>
+        </a>
+    </nav>
+
+    <div class="admin-nav-label">Portals</div>
+    <nav class="nav flex-column gap-1">
+        <a href="{% url 'home' %}" class="admin-nav-link">
+            <i class="bi bi-globe2"></i>
+            <span>Public Website</span>
+        </a>
+        <a href="{% url 'customer:dashboard' %}" class="admin-nav-link">
+            <i class="bi bi-person-workspace"></i>
+            <span>User Panel</span>
+        </a>
+    </nav>
+
+    <div class="mt-auto pt-4">
+        <div class="admin-sidebar-note">
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <i class="bi bi-info-circle text-primary"></i>
+                <span class="fw-semibold text-white small">Week 1 Structure</span>
+            </div>
+            <p class="mb-0" style="font-size: 0.76rem; color: #94a3b8;">
+                Displaying static preview data. Auth &amp; gateway logic come in later weeks.
+            </p>
+        </div>
+    </div>
+</aside>
+
+<!-- Mobile Offcanvas Dark Sidebar -->
+<div class="offcanvas offcanvas-start admin-offcanvas d-lg-none" tabindex="-1" id="adminSidebarOffcanvas" aria-labelledby="adminSidebarOffcanvasLabel">
+    <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+        <div class="d-flex align-items-center gap-2" id="adminSidebarOffcanvasLabel">
+            <span class="admin-brand-icon"><i class="bi bi-shield-check"></i></span>
+            <div>
+                <div class="fw-bold text-white lh-sm small">Admin Panel</div>
+                <div class="admin-brand-sub">Class Assignment Help</div>
+            </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+        <div class="admin-nav-label">Management</div>
+        <nav class="nav flex-column gap-1 mb-4">
+            <a href="{% url 'adminpanel:dashboard' %}" class="admin-nav-link {% if active == 'dashboard' %}active{% endif %}">
+                <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+            </a>
+            <a href="{% url 'adminpanel:customers' %}" class="admin-nav-link {% if active == 'customers' %}active{% endif %}">
+                <i class="bi bi-people"></i><span>Manage Customers</span>
+            </a>
+            <a href="{% url 'adminpanel:orders' %}" class="admin-nav-link {% if active == 'orders' %}active{% endif %}">
+                <i class="bi bi-journal-text"></i><span>Manage Orders</span>
+            </a>
+            <a href="{% url 'adminpanel:payments' %}" class="admin-nav-link {% if active == 'payments' %}active{% endif %}">
+                <i class="bi bi-credit-card"></i><span>Manage Payments</span>
+            </a>
+            <a href="{% url 'adminpanel:messages' %}" class="admin-nav-link {% if active == 'messages' %}active{% endif %}">
+                <i class="bi bi-chat-left-text"></i><span>Contact Messages</span>
+            </a>
+        </nav>
+
+        <div class="admin-nav-label">Module Pages</div>
+        <nav class="nav flex-column gap-1 mb-4">
+            <a href="{% url 'payments:payment_list' %}" class="admin-nav-link {% if active == 'payment_list' %}active{% endif %}">
+                <i class="bi bi-receipt"></i><span>Payment List</span>
+            </a>
+            <a href="{% url 'payments:payment_status' %}" class="admin-nav-link {% if active == 'payment_status' %}active{% endif %}">
+                <i class="bi bi-activity"></i><span>Payment Status</span>
+            </a>
+            <a href="{% url 'contact:message_list' %}" class="admin-nav-link {% if active == 'contact_messages' %}active{% endif %}">
+                <i class="bi bi-envelope-paper"></i><span>Messages List</span>
+            </a>
+            <a href="{% url 'contact:contact_us' %}" class="admin-nav-link">
+                <i class="bi bi-envelope-plus"></i><span>Contact Us Page</span>
+            </a>
+        </nav>
+
+        <div class="admin-nav-label">Portals</div>
+        <nav class="nav flex-column gap-1">
+            <a href="{% url 'home' %}" class="admin-nav-link">
+                <i class="bi bi-globe2"></i><span>Public Website</span>
+            </a>
+            <a href="{% url 'customer:dashboard' %}" class="admin-nav-link">
+                <i class="bi bi-person-workspace"></i><span>User Panel</span>
+            </a>
+        </nav>
+    </div>
+</div>
+{% endwith %}
