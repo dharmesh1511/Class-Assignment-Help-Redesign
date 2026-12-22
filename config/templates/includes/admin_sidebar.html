@@ -75,13 +75,20 @@
     </nav>
 
     <div class="mt-auto pt-4">
+        <form method="post" action="{% url 'adminpanel:logout' %}" class="mb-3">
+            {% csrf_token %}
+            <button type="submit" class="admin-logout-btn w-100">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </button>
+        </form>
         <div class="admin-sidebar-note">
             <div class="d-flex align-items-center gap-2 mb-1">
-                <i class="bi bi-info-circle text-primary"></i>
-                <span class="fw-semibold text-white small">Week 1 Structure</span>
+                <i class="bi bi-shield-lock text-primary"></i>
+                <span class="fw-semibold text-white small">Protected Session</span>
             </div>
             <p class="mb-0" style="font-size: 0.76rem; color: #94a3b8;">
-                Displaying static preview data. Auth &amp; gateway logic come in later weeks.
+                Signed in as {{ request.user.username }}. Staff access verified.
             </p>
         </div>
     </div>
@@ -136,7 +143,7 @@
         </nav>
 
         <div class="admin-nav-label">Portals</div>
-        <nav class="nav flex-column gap-1">
+        <nav class="nav flex-column gap-1 mb-4">
             <a href="{% url 'home' %}" class="admin-nav-link">
                 <i class="bi bi-globe2"></i><span>Public Website</span>
             </a>
@@ -144,6 +151,16 @@
                 <i class="bi bi-person-workspace"></i><span>User Panel</span>
             </a>
         </nav>
+
+        <div class="mt-auto pt-3">
+            <form method="post" action="{% url 'adminpanel:logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="admin-logout-btn w-100">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                </button>
+            </form>
+        </div>
     </div>
 </div>
 {% endwith %}

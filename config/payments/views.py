@@ -1,6 +1,8 @@
 from django.http import Http404
 from django.shortcuts import render
 
+from adminpanel.decorators import staff_required
+
 
 SAMPLE_PAYMENTS = [
     {
@@ -136,6 +138,7 @@ def compute_payment_summary():
     }
 
 
+@staff_required
 def payment_list(request):
     context = {
         'payments': SAMPLE_PAYMENTS,
@@ -144,6 +147,7 @@ def payment_list(request):
     return render(request, 'payments/payment_list.html', context)
 
 
+@staff_required
 def payment_detail(request, payment_id):
     normalized = payment_id.upper()
     payment = next((p for p in SAMPLE_PAYMENTS if p['id'].upper() == normalized), None)
@@ -155,6 +159,7 @@ def payment_detail(request, payment_id):
     return render(request, 'payments/payment_detail.html', context)
 
 
+@staff_required
 def payment_status(request):
     selected_id = request.GET.get('payment_id', '').strip().upper()
     selected_payment = None

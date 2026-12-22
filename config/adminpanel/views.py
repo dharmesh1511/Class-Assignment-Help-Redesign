@@ -1,8 +1,17 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.contrib.auth import authenticate, get_user_model, login, logout
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.http import require_POST
 
 from contact.views import SAMPLE_MESSAGES, compute_message_counts
 from orders.views import SAMPLE_ORDERS
 from payments.views import SAMPLE_PAYMENTS, compute_payment_summary
+
+from .decorators import is_admin_staff, staff_required
+
+User = get_user_model()
 
 
 SAMPLE_CUSTOMERS = [
@@ -98,6 +107,83 @@ def enrich_orders():
     return enriched
 
 
+def _authenticate_by_username_or_email(request, identifier, password):
+    """Authenticate using Django's built-in backend via username or email."""
+    user = authenticate(request, username=identifier, password=password)
+    if user is not None:
+        return user
+
+    candidates = User.objects.filter(email__iexact=identifier)
+    for candidate in candidates:
+        matched = authenticate(request, username=candidate.username, password=password)
+        if matched is not None:
+            return matched
+    return None
+
+
+def admin_login(request):
+    next_url = request.POST.get('next') or request.GET.get('next') or ''
+    if next_url and not url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        next_url = ''
+
+    if request.method == 'GET' and is_admin_staff(request.user):
+        return redirect(next_url or reverse('adminpanel:dashboard'))
+
+    errors = []
+    field_errors = {}
+    identifier = ''
+    remember_me = False
+
+    if request.method == 'POST':
+        identifier = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '')
+        remember_me = request.POST.get('remember_me') == 'on'
+
+        if not identifier:
+            field_errors['username'] = 'Please enter your username or email address.'
+        if not password:
+            field_errors['password'] = 'Please enter your password.'
+
+        if not field_errors:
+            user = _authenticate_by_username_or_email(request, identifier, password)
+            if user is None:
+                errors.append('Invalid username/email or password. Please try again.')
+            elif not (user.is_staff or user.is_superuser):
+                errors.append(
+                    'Access denied. Only authorized staff accounts can access the Admin Panel.'
+                )
+            else:
+                login(request, user)
+                if remember_me:
+                    # Keep session active for 14 days
+                    request.session.set_expiry(60 * 60 * 24 * 14)
+                else:
+                    # Expire session when the browser closes
+                    request.session.set_expiry(0)
+                return redirect(next_url or reverse('adminpanel:dashboard'))
+
+    context = {
+        'errors': errors,
+        'field_errors': field_errors,
+        'username_value': identifier,
+        'remember_me': remember_me,
+        'next': next_url,
+    }
+    return render(request, 'adminpanel/login.html', context)
+
+
+@require_POST
+def admin_logout(request):
+    logout(request)
+    messages.success(request, 'You have been logged out securely.')
+    return redirect('adminpanel:login')
+
+
+@staff_required
 def dashboard(request):
     payment_summary = compute_payment_summary()
     message_counts = compute_message_counts()
@@ -144,6 +230,7 @@ def dashboard(request):
     return render(request, 'adminpanel/dashboard.html', context)
 
 
+@staff_required
 def manage_customers(request):
     counts = {
         'all': len(SAMPLE_CUSTOMERS),
@@ -157,6 +244,7 @@ def manage_customers(request):
     return render(request, 'adminpanel/customers.html', context)
 
 
+@staff_required
 def manage_orders(request):
     orders = enrich_orders()
     counts = {
@@ -173,6 +261,7 @@ def manage_orders(request):
     return render(request, 'adminpanel/orders.html', context)
 
 
+@staff_required
 def manage_payments(request):
     context = {
         'payments': SAMPLE_PAYMENTS,
@@ -181,6 +270,7 @@ def manage_payments(request):
     return render(request, 'adminpanel/payments.html', context)
 
 
+@staff_required
 def manage_messages(request):
     context = {
         'messages': SAMPLE_MESSAGES,

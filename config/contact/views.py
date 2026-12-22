@@ -1,6 +1,8 @@
 from django.http import Http404
 from django.shortcuts import render
 
+from adminpanel.decorators import staff_required
+
 
 SAMPLE_MESSAGES = [
     {
@@ -97,6 +99,7 @@ def contact_us(request):
     return render(request, 'contact/contact_us.html', {'preview_notice': preview_notice})
 
 
+@staff_required
 def message_list(request):
     context = {
         'messages': SAMPLE_MESSAGES,
@@ -105,6 +108,7 @@ def message_list(request):
     return render(request, 'contact/message_list.html', context)
 
 
+@staff_required
 def message_detail(request, message_id):
     normalized = message_id.upper()
     msg = next((m for m in SAMPLE_MESSAGES if m['id'].upper() == normalized), None)

@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Login | Class Assignment Help{% endblock %}
+
+{% block main_class %}p-0{% endblock %}
+
+{% block content %}
+<section class="auth-section admin-login-section d-flex align-items-center justify-content-center py-5 px-3">
+    <div class="auth-card admin-login-card">
+        <div class="text-center mb-4">
+            <div class="admin-login-badge mx-auto mb-3">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+            <p class="panel-eyebrow mb-1">Management Console</p>
+            <h1 class="h3 fw-bold text-dark mb-1">Admin Panel Login</h1>
+            <p class="text-muted small mb-0">Sign in with an authorized staff account to continue.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert {% if 'error' in message.tags %}alert-danger{% elif 'success' in message.tags %}alert-success{% else %}alert-info{% endif %} small d-flex align-items-start gap-2 border-0 mb-3" role="alert">
+                <i class="bi {% if 'error' in message.tags %}bi-exclamation-octagon-fill{% elif 'success' in message.tags %}bi-check-circle-fill{% else %}bi-info-circle-fill{% endif %} mt-1"></i>
+                <div>{{ message }}</div>
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if errors %}
+            {% for error in errors %}
+            <div class="alert alert-danger small d-flex align-items-start gap-2 border-0 mb-3" role="alert">
+                <i class="bi bi-shield-x mt-1"></i>
+                <div>{{ error }}</div>
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" action="{% url 'adminpanel:login' %}" novalidate>
+            {% csrf_token %}
+            {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <div class="mb-3">
+                <label for="adminUsername" class="form-label small fw-medium">Username or Email</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white text-muted"><i class="bi bi-person"></i></span>
+                    <input type="text"
+                           class="form-control {% if field_errors.username %}is-invalid{% endif %}"
+                           id="adminUsername"
+                           name="username"
+                           value="{{ username_value|default:'' }}"
+                           placeholder="Enter username or email"
+                           autocomplete="username"
+                           required>
+                    {% if field_errors.username %}
+                    <div class="invalid-feedback">{{ field_errors.username }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="adminPassword" class="form-label small fw-medium">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white text-muted"><i class="bi bi-lock"></i></span>
+                    <input type="password"
+                           class="form-control {% if field_errors.password %}is-invalid{% endif %}"
+                           id="adminPassword"
+                           name="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required>
+                    <button class="btn btn-outline-secondary password-toggle"
+                            type="button"
+                            data-target="adminPassword"
+                            aria-label="Show or hide password">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                    {% if field_errors.password %}
+                    <div class="invalid-feedback">{{ field_errors.password }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mb-4">
+                <div class="form-check mb-0">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="rememberMe"
+                           name="remember_me"
+                           {% if remember_me %}checked{% endif %}>
+                    <label class="form-check-label small text-muted" for="rememberMe">
+                        Remember me
+                    </label>
+                </div>
+                <span class="small text-muted"><i class="bi bi-lock-fill text-primary me-1"></i>Staff Only</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold admin-login-btn d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-box-arrow-in-right"></i>
+                <span>Sign In to Admin Panel</span>
+            </button>
+        </form>
+
+        <div class="admin-security-note mt-4">
+            <i class="bi bi-shield-check text-primary"></i>
+            <span>Protected by Django authentication. Normal customer accounts cannot access this area.</span>
+        </div>
+
+        <hr class="my-3">
+
+        <div class="d-flex justify-content-between align-items-center small">
+            <a href="{% url 'home' %}" class="text-muted text-decoration-none">
+                <i class="bi bi-arrow-left me-1"></i>Public Website
+            </a>
+            <a href="{% url 'customer:login' %}" class="text-primary text-decoration-none fw-medium">
+                Customer Login <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
