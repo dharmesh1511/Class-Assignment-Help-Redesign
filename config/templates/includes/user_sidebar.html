@@ -1,0 +1,130 @@
+{% with active=active_page|default:'' %}
+<div class="d-lg-none panel-mobile-bar px-3 py-2 bg-white border-bottom d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-2">
+        <span class="panel-avatar-sm">AJ</span>
+        <span class="fw-semibold text-dark small">User Panel</span>
+    </div>
+    <button class="btn btn-outline-primary btn-sm d-inline-flex align-items-center gap-1" type="button"
+            data-bs-toggle="offcanvas" data-bs-target="#userPanelOffcanvas" aria-controls="userPanelOffcanvas">
+        <i class="bi bi-list fs-6"></i>
+        <span>Menu</span>
+    </button>
+</div>
+
+<aside class="panel-sidebar d-none d-lg-flex flex-column">
+    <div class="panel-sidebar-profile mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <div class="panel-avatar">AJ</div>
+            <div class="min-w-0">
+                <div class="fw-semibold text-dark text-truncate">Alex Johnson</div>
+                <div class="small text-muted text-truncate">Student Account</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel-nav-label">Workspace</div>
+    <nav class="nav flex-column gap-1 mb-4" aria-label="User panel navigation">
+        <a href="{% url 'customer:dashboard' %}"
+           class="panel-nav-link {% if active == 'dashboard' %}active{% endif %}">
+            <i class="bi bi-grid-1x2"></i>
+            <span>Dashboard</span>
+        </a>
+        <a href="{% url 'orders:order_list' %}"
+           class="panel-nav-link {% if active == 'orders' %}active{% endif %}">
+            <i class="bi bi-journal-text"></i>
+            <span>My Orders</span>
+        </a>
+        <a href="{% url 'orders:empty_orders' %}"
+           class="panel-nav-link {% if active == 'empty_orders' %}active{% endif %}">
+            <i class="bi bi-inbox"></i>
+            <span>Empty Orders View</span>
+        </a>
+        <a href="{% url 'customer:profile' %}"
+           class="panel-nav-link {% if active == 'profile' %}active{% endif %}">
+            <i class="bi bi-person-circle"></i>
+            <span>My Profile</span>
+        </a>
+    </nav>
+
+    <div class="panel-nav-label">Account</div>
+    <nav class="nav flex-column gap-1 mt-0" aria-label="Account navigation">
+        <a href="{% url 'home' %}" class="panel-nav-link">
+            <i class="bi bi-house-door"></i>
+            <span>Public Website</span>
+        </a>
+        <a href="{% url 'customer:login' %}" class="panel-nav-link">
+            <i class="bi bi-box-arrow-in-right"></i>
+            <span>Login</span>
+        </a>
+        <a href="{% url 'customer:register' %}" class="panel-nav-link">
+            <i class="bi bi-person-plus"></i>
+            <span>Register</span>
+        </a>
+    </nav>
+
+    <div class="panel-sidebar-footer mt-auto pt-4">
+        <div class="panel-help-card">
+            <div class="d-flex align-items-center gap-2 mb-1">
+                <i class="bi bi-life-preserver text-primary"></i>
+                <span class="fw-semibold small text-dark">Need assistance?</span>
+            </div>
+            <p class="small text-muted mb-2">Check your order timeline or update your student profile anytime.</p>
+            <a href="{% url 'customer:profile' %}" class="btn btn-sm btn-light w-100 border">Account Settings</a>
+        </div>
+    </div>
+</aside>
+
+<div class="offcanvas offcanvas-start panel-offcanvas d-lg-none" tabindex="-1" id="userPanelOffcanvas" aria-labelledby="userPanelOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+        <div class="d-flex align-items-center gap-2" id="userPanelOffcanvasLabel">
+            <div class="panel-avatar-sm">AJ</div>
+            <div>
+                <div class="fw-semibold text-dark small">Alex Johnson</div>
+                <div class="text-muted" style="font-size: 0.75rem;">Student Account</div>
+            </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+        <div class="panel-nav-label">Workspace</div>
+        <nav class="nav flex-column gap-1 mb-4">
+            <a href="{% url 'customer:dashboard' %}"
+               class="panel-nav-link {% if active == 'dashboard' %}active{% endif %}">
+                <i class="bi bi-grid-1x2"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="{% url 'orders:order_list' %}"
+               class="panel-nav-link {% if active == 'orders' %}active{% endif %}">
+                <i class="bi bi-journal-text"></i>
+                <span>My Orders</span>
+            </a>
+            <a href="{% url 'orders:empty_orders' %}"
+               class="panel-nav-link {% if active == 'empty_orders' %}active{% endif %}">
+                <i class="bi bi-inbox"></i>
+                <span>Empty Orders View</span>
+            </a>
+            <a href="{% url 'customer:profile' %}"
+               class="panel-nav-link {% if active == 'profile' %}active{% endif %}">
+                <i class="bi bi-person-circle"></i>
+                <span>My Profile</span>
+            </a>
+        </nav>
+
+        <div class="panel-nav-label">Account</div>
+        <nav class="nav flex-column gap-1">
+            <a href="{% url 'home' %}" class="panel-nav-link">
+                <i class="bi bi-house-door"></i>
+                <span>Public Website</span>
+            </a>
+            <a href="{% url 'customer:login' %}" class="panel-nav-link">
+                <i class="bi bi-box-arrow-in-right"></i>
+                <span>Login</span>
+            </a>
+            <a href="{% url 'customer:register' %}" class="panel-nav-link">
+                <i class="bi bi-person-plus"></i>
+                <span>Register</span>
+            </a>
+        </nav>
+    </div>
+</div>
+{% endwith %}

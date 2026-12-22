@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile | Class Assignment Help{% endblock %}
+
+{% block main_class %}p-0{% endblock %}
+
+{% block content %}
+<div class="panel-shell">
+    {% include 'includes/user_sidebar.html' with active_page='profile' %}
+
+    <div class="panel-main">
+        <!-- Page Header -->
+        <div class="panel-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+            <div>
+                <p class="panel-eyebrow mb-1">Account Settings</p>
+                <h1 class="panel-title mb-1">My Profile</h1>
+                <p class="panel-subtitle mb-0">Review your student details and notification preferences.</p>
+            </div>
+            <a href="{% url 'customer:dashboard' %}" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2 align-self-start">
+                <i class="bi bi-arrow-left"></i>
+                <span>Back to Dashboard</span>
+            </a>
+        </div>
+
+        {% if preview_notice %}
+        <div class="alert alert-info d-flex align-items-center gap-2 border-0 shadow-sm mb-4" role="alert">
+            <i class="bi bi-info-circle-fill fs-5"></i>
+            <div>{{ preview_notice }}</div>
+        </div>
+        {% endif %}
+
+        <div class="row g-4">
+            <!-- Profile Summary Column -->
+            <div class="col-12 col-lg-4 d-flex flex-column gap-4">
+                <div class="panel-card text-center">
+                    <div class="panel-avatar-xl mx-auto mb-3">{{ customer.initials }}</div>
+                    <h2 class="h5 fw-bold text-dark mb-1">{{ customer.full_name }}</h2>
+                    <p class="small text-muted mb-2">{{ customer.email }}</p>
+                    <span class="status-badge status-completed mb-3">
+                        <span class="status-dot"></span>Active Student
+                    </span>
+
+                    <hr class="my-3">
+
+                    <div class="text-start small">
+                        <div class="d-flex justify-content-between py-2 border-bottom">
+                            <span class="text-muted">Student ID</span>
+                            <span class="fw-semibold text-dark">{{ customer.student_id }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-2 border-bottom">
+                            <span class="text-muted">Institution</span>
+                            <span class="fw-semibold text-dark text-end ms-2">{{ customer.university }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-2 border-bottom">
+                            <span class="text-muted">Academic Level</span>
+                            <span class="fw-semibold text-dark">{{ customer.academic_level }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-2">
+                            <span class="text-muted">Member Since</span>
+                            <span class="fw-semibold text-dark">{{ customer.member_since }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h3 class="h6 fw-semibold text-dark mb-3">Account Summary</h3>
+                    <div class="row g-2 text-center">
+                        <div class="col-6">
+                            <div class="p-3 rounded-3 bg-light">
+                                <div class="fs-4 fw-bold text-primary">12</div>
+                                <div class="small text-muted">Total Orders</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 rounded-3 bg-light">
+                                <div class="fs-4 fw-bold text-success">8</div>
+                                <div class="small text-muted">Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Details Form Column -->
+            <div class="col-12 col-lg-8 d-flex flex-column gap-4">
+                <div class="panel-card">
+                    <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
+                        <div>
+                            <h2 class="h5 fw-semibold text-dark mb-0">Personal Information</h2>
+                            <p class="small text-muted mb-0">Static preview form — database updates will be enabled in a later milestone.</p>
+                        </div>
+                        <i class="bi bi-person-vcard text-primary fs-4"></i>
+                    </div>
+
+                    <form method="post" action="{% url 'customer:profile' %}">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label for="fullName" class="form-label fw-medium small">Full Name</label>
+                                <input type="text" class="form-control" id="fullName" name="full_name" value="{{ customer.full_name }}">
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="emailAddress" class="form-label fw-medium small">Email Address</label>
+                                <input type="email" class="form-control" id="emailAddress" name="email" value="{{ customer.email }}">
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="phoneNumber" class="form-label fw-medium small">Phone Number</label>
+                                <input type="tel" class="form-control" id="phoneNumber" name="phone" value="{{ customer.phone }}">
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="academicLevel" class="form-label fw-medium small">Academic Level</label>
+                                <select class="form-select" id="academicLevel" name="academic_level">
+                                    <option value="High School">High School</option>
+                                    <option value="Undergraduate" selected>Undergraduate</option>
+                                    <option value="Postgraduate">Postgraduate / Master's</option>
+                                    <option value="PhD">Doctoral / PhD</option>
+                                </select>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="university" class="form-label fw-medium small">University / Institution</label>
+                                <input type="text" class="form-control" id="university" name="university" value="{{ customer.university }}">
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label for="program" class="form-label fw-medium small">Program / Major</label>
+                                <input type="text" class="form-control" id="program" name="program" value="{{ customer.program }}">
+                            </div>
+                            <div class="col-12">
+                                <label for="bio" class="form-label fw-medium small">Study Notes / Bio</label>
+                                <textarea class="form-control" id="bio" name="bio" rows="3">{{ customer.bio }}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap justify-content-end gap-2 mt-4 pt-3 border-top">
+                            <a href="{% url 'customer:dashboard' %}" class="btn btn-light border">Cancel</a>
+                            <button type="submit" class="btn btn-primary d-inline-flex align-items-center gap-2">
+                                <i class="bi bi-check2"></i>
+                                <span>Save Changes</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Notification Preferences Card -->
+                <div class="panel-card">
+                    <h2 class="h5 fw-semibold text-dark mb-1">Notification Preferences</h2>
+                    <p class="small text-muted mb-3">Control how you stay updated on assignment progress.</p>
+
+                    <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+                        <div>
+                            <div class="fw-medium text-dark small">Order Status Updates</div>
+                            <div class="text-muted" style="font-size: 0.8rem;">Receive alerts when an order moves to review or completion.</div>
+                        </div>
+                        <div class="form-check form-switch m-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="prefStatus" checked>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between py-2 border-bottom">
+                        <div>
+                            <div class="fw-medium text-dark small">Deadline Reminders</div>
+                            <div class="text-muted" style="font-size: 0.8rem;">Get notified 48 hours before upcoming assignment deadlines.</div>
+                        </div>
+                        <div class="form-check form-switch m-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="prefDeadline" checked>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between pt-2">
+                        <div>
+                            <div class="fw-medium text-dark small">Platform Announcements</div>
+                            <div class="text-muted" style="font-size: 0.8rem;">Occasional updates about new features and study guides.</div>
+                        </div>
+                        <div class="form-check form-switch m-0">
+                            <input class="form-check-input" type="checkbox" role="switch" id="prefNews">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

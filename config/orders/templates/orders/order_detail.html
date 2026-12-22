@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+
+{% block title %}Order {{ order.id }} | Class Assignment Help{% endblock %}
+
+{% block main_class %}p-0{% endblock %}
+
+{% block content %}
+<div class="panel-shell">
+    {% include 'includes/user_sidebar.html' with active_page='orders' %}
+
+    <div class="panel-main">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb small mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'customer:dashboard' %}" class="text-decoration-none">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'orders:order_list' %}" class="text-decoration-none">Orders</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ order.id }}</li>
+            </ol>
+        </nav>
+
+        <!-- Header Card -->
+        <div class="panel-card mb-4">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+                <div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                        <span class="order-id-pill">{{ order.id }}</span>
+                        <span class="status-badge status-{{ order.status_key }}">
+                            <span class="status-dot"></span>{{ order.status }}
+                        </span>
+                        <span class="badge rounded-pill bg-light text-secondary border">{{ order.subject }}</span>
+                    </div>
+                    <h1 class="h3 fw-bold text-dark mb-1">{{ order.title }}</h1>
+                    <p class="small text-muted mb-0">
+                        Placed on {{ order.placed_on }} · Due {{ order.deadline }} · {{ order.pages }} pages ({{ order.words }} words)
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+                    <a href="{% url 'orders:order_list' %}" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-arrow-left"></i>
+                        <span>All Orders</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Main Column -->
+            <div class="col-12 col-xl-8 d-flex flex-column gap-4">
+                <!-- Progress Tracker -->
+                <div class="panel-card">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h2 class="h5 fw-semibold text-dark mb-0">Order Progress</h2>
+                        <span class="small text-muted">Step {{ order.progress_step }} of 5</span>
+                    </div>
+
+                    <div class="progress-stepper">
+                        {% for item in progress_steps %}
+                        <div class="stepper-item {% if item.step < order.progress_step %}done{% elif item.step == order.progress_step %}current{% endif %}">
+                            <div class="stepper-circle">
+                                {% if item.step < order.progress_step %}
+                                <i class="bi bi-check-lg"></i>
+                                {% else %}
+                                {{ item.step }}
+                                {% endif %}
+                            </div>
+                            <div class="stepper-label">{{ item.label }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Instructions -->
+                <div class="panel-card">
+                    <h2 class="h5 fw-semibold text-dark mb-3">Assignment Instructions</h2>
+                    <p class="text-secondary lh-lg mb-4">{{ order.instructions }}</p>
+
+                    <h3 class="h6 fw-semibold text-dark mb-2">Key Deliverables</h3>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
+                        {% for point in order.deliverables %}
+                        <li class="d-flex align-items-start gap-2 text-secondary small">
+                            <i class="bi bi-check-circle-fill text-primary mt-1"></i>
+                            <span>{{ point }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Attached Reference Files -->
+                <div class="panel-card">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h2 class="h5 fw-semibold text-dark mb-0">Attached Reference Files</h2>
+                        <span class="badge rounded-pill bg-primary-subtle text-primary">{{ order.files|length }} file{{ order.files|length|pluralize }}</span>
+                    </div>
+
+                    <div class="d-flex flex-column gap-2">
+                        {% for file in order.files %}
+                        <div class="file-row d-flex align-items-center justify-content-between gap-3">
+                            <div class="d-flex align-items-center gap-3 min-w-0">
+                                <div class="file-icon">
+                                    {% if file.type == 'pdf' %}
+                                    <i class="bi bi-file-earmark-pdf text-danger"></i>
+                                    {% elif file.type == 'word' %}
+                                    <i class="bi bi-file-earmark-word text-primary"></i>
+                                    {% else %}
+                                    <i class="bi bi-file-earmark-spreadsheet text-success"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="fw-medium text-dark small text-truncate">{{ file.name }}</div>
+                                    <div class="text-muted" style="font-size: 0.78rem;">{{ file.size }} · Preview attachment</div>
+                                </div>
+                            </div>
+                            <span class="badge bg-light text-muted border fw-normal">Week 1 Mock</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Summary Column -->
+            <div class="col-12 col-xl-4 d-flex flex-column gap-4">
+                <div class="panel-card">
+                    <h2 class="h5 fw-semibold text-dark mb-3">Order Summary</h2>
+                    <div class="summary-list small">
+                        <div class="summary-row">
+                            <span class="text-muted">Order ID</span>
+                            <span class="fw-semibold text-dark">{{ order.id }}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="text-muted">Subject</span>
+                            <span class="fw-medium text-dark text-end">{{ order.subject }}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="text-muted">Academic Level</span>
+                            <span class="fw-medium text-dark">{{ order.academic_level }}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="text-muted">Length</span>
+                            <span class="fw-medium text-dark">{{ order.pages }} pages / {{ order.words }} words</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="text-muted">Citation Style</span>
+                            <span class="fw-medium text-dark">{{ order.citation }}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="text-muted">Deadline</span>
+                            <span class="fw-semibold text-dark">{{ order.deadline }}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="text-muted">Status</span>
+                            <span class="status-badge status-{{ order.status_key }}">
+                                <span class="status-dot"></span>{{ order.status }}
+                            </span>
+                        </div>
+                        <div class="summary-row border-0 pt-3">
+                            <span class="fw-semibold text-dark">Estimated Fee</span>
+                            <span class="fs-5 fw-bold text-primary">{{ order.estimate }}</span>
+                        </div>
+                    </div>
+                    <p class="text-muted mb-0 mt-2" style="font-size: 0.76rem;">
+                        <i class="bi bi-info-circle me-1"></i>Display estimate only. Payment features are not enabled in Week 1.
+                    </p>
+                </div>
+
+                <div class="panel-card">
+                    <h2 class="h6 fw-semibold text-dark mb-3">Assigned Specialist</h2>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="panel-avatar bg-primary-subtle text-primary">
+                            <i class="bi bi-person-badge fs-5"></i>
+                        </div>
+                        <div>
+                            <div class="fw-semibold text-dark">{{ order.expert_name }}</div>
+                            <div class="small text-muted">{{ order.expert_role }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card bg-primary-subtle border-0">
+                    <h3 class="h6 fw-semibold text-dark mb-1">Explore More Views</h3>
+                    <p class="small text-secondary mb-3">Return to the complete list of sample orders or preview the empty orders state.</p>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'orders:order_list' %}" class="btn btn-primary btn-sm">Back to Orders List</a>
+                        <a href="{% url 'orders:empty_orders' %}" class="btn btn-light btn-sm border">View Empty Orders Page</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

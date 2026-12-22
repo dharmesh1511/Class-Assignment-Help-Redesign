@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}No Orders Yet | Class Assignment Help{% endblock %}
+
+{% block main_class %}p-0{% endblock %}
+
+{% block content %}
+<div class="panel-shell">
+    {% include 'includes/user_sidebar.html' with active_page='empty_orders' %}
+
+    <div class="panel-main">
+        <div class="panel-header mb-4">
+            <p class="panel-eyebrow mb-1">Order Management</p>
+            <h1 class="panel-title mb-1">My Orders</h1>
+            <p class="panel-subtitle mb-0">Empty state template preview for accounts without active assignments.</p>
+        </div>
+
+        <div class="panel-card empty-state-card text-center py-5 px-4 mb-4">
+            <div class="empty-state-icon mx-auto mb-4">
+                <i class="bi bi-journal-x"></i>
+            </div>
+            <h2 class="h4 fw-bold text-dark mb-2">No orders yet</h2>
+            <p class="text-muted mx-auto mb-4" style="max-width: 460px;">
+                You haven't placed any assignment orders yet. Once an order is submitted, you'll be able to track progress, review attachments, and check deadlines right here.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="{% url 'customer:dashboard' %}" class="btn btn-primary d-inline-flex align-items-center gap-2 px-4">
+                    <i class="bi bi-grid-1x2"></i>
+                    <span>Back to Dashboard</span>
+                </a>
+                <a href="{% url 'orders:order_list' %}" class="btn btn-outline-primary d-inline-flex align-items-center gap-2 px-4">
+                    <i class="bi bi-journal-text"></i>
+                    <span>View Sample Orders</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- How it works strip -->
+        <div class="row g-3">
+            <div class="col-12 col-md-4">
+                <div class="panel-card h-100">
+                    <div class="step-badge mb-3">01</div>
+                    <h3 class="h6 fw-semibold text-dark mb-1">Share Assignment Brief</h3>
+                    <p class="small text-muted mb-0">Upload guidelines, word count, citation style, and target deadline.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="panel-card h-100">
+                    <div class="step-badge mb-3">02</div>
+                    <h3 class="h6 fw-semibold text-dark mb-1">Track Milestones Live</h3>
+                    <p class="small text-muted mb-0">Monitor every stage from assignment matching to review right in your panel.</p>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="panel-card h-100">
+                    <div class="step-badge mb-3">03</div>
+                    <h3 class="h6 fw-semibold text-dark mb-1">Review &amp; Download</h3>
+                    <p class="small text-muted mb-0">Check completed deliverables and request clarifications whenever needed.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
