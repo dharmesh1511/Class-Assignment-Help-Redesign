@@ -9,13 +9,13 @@
     {% include 'includes/admin_sidebar.html' with active_page='payment_status' %}
 
     <div class="admin-workspace">
-        {% include 'includes/admin_topbar.html' with page_title='Payment Status' page_subtitle='Check transaction status breakdown and sample lookup' %}
+        {% include 'includes/admin_topbar.html' with page_title='Payment Status' page_subtitle='Transaction status breakdown and lookup' %}
 
         <div class="admin-content">
             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
                 <div>
                     <h1 class="h4 fw-bold text-dark mb-1">Payment Status Overview</h1>
-                    <p class="small text-muted mb-0">Inspect status counts and check any sample transaction ID below.</p>
+                    <p class="small text-muted mb-0">Inspect status counts and look up a transaction ID below.</p>
                 </div>
                 <a href="{% url 'payments:payment_list' %}" class="btn btn-outline-secondary btn-sm align-self-start">
                     <i class="bi bi-arrow-left me-1"></i>Payment List
@@ -71,16 +71,17 @@
                 <div class="col-12 col-lg-5">
                     <div class="panel-card h-100">
                         <h2 class="h5 fw-semibold text-dark mb-1">Check Transaction Status</h2>
-                        <p class="small text-muted mb-3">Select or enter a sample Payment ID (e.g. <code>PAY-301</code> – <code>PAY-306</code>).</p>
+                        <p class="small text-muted mb-3">Enter a Payment ID to check its current status.</p>
 
                         <form method="get" action="{% url 'payments:payment_status' %}" class="mb-4">
                             <div class="input-group">
                                 <input type="text" name="payment_id" class="form-control"
-                                       placeholder="Enter Payment ID (e.g. PAY-301)" value="{{ searched_id }}">
+                                       placeholder="Enter Payment ID" value="{{ searched_id }}">
                                 <button class="btn btn-primary" type="submit">Check</button>
                             </div>
                         </form>
 
+                        {% if payments %}
                         <div class="small text-muted fw-semibold mb-2">Quick Select</div>
                         <div class="d-flex flex-wrap gap-2">
                             {% for p in payments %}
@@ -90,6 +91,9 @@
                             </a>
                             {% endfor %}
                         </div>
+                        {% else %}
+                        <p class="small text-muted mb-0">No payment records available yet.</p>
+                        {% endif %}
                     </div>
                 </div>
 
@@ -134,10 +138,15 @@
                         </a>
                         {% else %}
                         <div class="text-center py-5">
-                            <i class="bi bi-search fs-1 text-muted d-block mb-2"></i>
+                            <i class="bi bi-credit-card fs-1 text-muted d-block mb-2"></i>
+                            {% if searched_id %}
                             <h2 class="h5 fw-semibold text-dark mb-1">No matching payment found</h2>
-                            <p class="small text-muted mb-3">No static record matched "{{ searched_id }}". Try one of the quick select IDs.</p>
+                            <p class="small text-muted mb-3">No payment record matched "{{ searched_id }}".</p>
                             <a href="{% url 'payments:payment_status' %}" class="btn btn-outline-primary btn-sm">Reset Lookup</a>
+                            {% else %}
+                            <h2 class="h5 fw-semibold text-dark mb-1">No payment records yet</h2>
+                            <p class="small text-muted mb-0">Once transactions are recorded, you can look up their status here.</p>
+                            {% endif %}
                         </div>
                         {% endif %}
                     </div>

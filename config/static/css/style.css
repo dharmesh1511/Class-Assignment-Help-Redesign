@@ -2,13 +2,15 @@
     --cah-primary: #2563eb;
     --cah-primary-dark: #1d4ed8;
     --cah-primary-soft: #eff6ff;
-    --cah-bg: #f8fafc;
+    --cah-navy: #142b4a;
+    --cah-accent: #0d9488;
+    --cah-bg: #f4f7fb;
     --cah-surface: #ffffff;
     --cah-border: #e2e8f0;
     --cah-text: #0f172a;
     --cah-text-secondary: #475569;
     --cah-muted: #64748b;
-    --cah-footer-bg: #1e293b;
+    --cah-footer-bg: #142b4a;
     --cah-radius: 14px;
     --cah-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.05);
     --cah-shadow-md: 0 10px 24px -12px rgba(15, 23, 42, 0.14);
@@ -47,42 +49,155 @@ body {
     color: #fff;
 }
 
-/* Header & Footer */
+/* Common Header, Navigation & Footer (Week 2 – Step 1) */
 .site-header {
-    background-color: var(--cah-primary);
-    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.18);
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cah-border);
+    box-shadow: 0 4px 18px -12px rgba(20, 43, 74, 0.22);
     z-index: 1030;
 }
 
-.site-header .navbar {
-    padding-top: 0.7rem;
-    padding-bottom: 0.7rem;
+.site-navbar {
+    padding-top: 0.78rem;
+    padding-bottom: 0.78rem;
+}
+
+.site-brand {
+    color: var(--cah-navy);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transition: opacity 0.2s ease;
+}
+
+.site-brand:hover,
+.site-brand:focus {
+    color: var(--cah-navy);
+    opacity: 0.9;
+}
+
+.site-brand-text {
+    font-size: 1.08rem;
+    line-height: 1.2;
 }
 
 .brand-mark {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.18);
+    background: linear-gradient(135deg, var(--cah-primary), var(--cah-navy));
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
+    box-shadow: 0 6px 14px -6px rgba(37, 99, 235, 0.55);
+    flex-shrink: 0;
 }
 
-.site-header .nav-link {
-    color: rgba(255, 255, 255, 0.88);
+.brand-mark-footer {
+    background: linear-gradient(135deg, var(--cah-primary), var(--cah-accent));
+    box-shadow: none;
+}
+
+.site-toggler {
+    padding: 0.45rem 0.6rem;
+    border-radius: 9px;
+    transition: background-color 0.2s ease;
+}
+
+.site-toggler:hover,
+.site-toggler:focus {
+    background-color: var(--cah-primary-soft);
+}
+
+.site-nav-link {
+    position: relative;
+    color: var(--cah-navy);
     font-weight: 500;
     font-size: 0.94rem;
-    padding: 0.45rem 0.8rem;
+    padding: 0.5rem 0.85rem;
     border-radius: 8px;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.site-header .nav-link:hover,
-.site-header .nav-link:focus {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.14);
+.site-nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.22rem;
+    height: 2px;
+    border-radius: 999px;
+    background-color: var(--cah-primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.22s ease;
+}
+
+.site-nav-link:hover,
+.site-nav-link:focus {
+    color: var(--cah-primary);
+    background-color: var(--cah-primary-soft);
+}
+
+.site-nav-link:hover::after,
+.site-nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.site-nav-link.active {
+    color: var(--cah-primary);
+    font-weight: 600;
+}
+
+@media (max-width: 991.98px) {
+    .site-nav-link {
+        padding: 0.6rem 0.85rem;
+    }
+
+    .site-nav-link::after {
+        display: none;
+    }
+
+    .site-nav-actions {
+        border-top: 1px solid var(--cah-border);
+        margin-top: 0.5rem;
+        padding-top: 0.9rem !important;
+    }
+}
+
+.nav-btn-login {
+    color: var(--cah-navy);
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-weight: 600;
+    padding: 0.48rem 1.05rem;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-btn-login:hover,
+.nav-btn-login:focus {
+    color: var(--cah-primary);
+    border-color: var(--cah-primary);
+    background-color: var(--cah-primary-soft);
+    transform: translateY(-1px);
+}
+
+.nav-btn-register {
+    border-radius: 9px;
+    font-weight: 600;
+    padding: 0.48rem 1.15rem;
+    box-shadow: 0 6px 14px -6px rgba(37, 99, 235, 0.5);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.nav-btn-register:hover,
+.nav-btn-register:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.62);
 }
 
 .site-main {
@@ -92,17 +207,56 @@ body {
 .site-footer {
     background-color: var(--cah-footer-bg);
     color: rgba(255, 255, 255, 0.85);
-    padding: 1rem 0;
+}
+
+.footer-accent-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--cah-primary), var(--cah-accent));
+}
+
+.footer-description {
+    color: rgba(226, 232, 240, 0.8);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    max-width: 390px;
+}
+
+.footer-heading {
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+}
+
+.footer-link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
 }
 
 .footer-link {
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(226, 232, 240, 0.78);
     text-decoration: none;
-    transition: color 0.15s ease;
+    font-size: 0.92rem;
+    transition: color 0.18s ease, transform 0.18s ease;
+    display: inline-block;
 }
 
-.footer-link:hover {
+.footer-link:hover,
+.footer-link:focus {
     color: #ffffff;
+    transform: translateX(2px);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(10, 22, 39, 0.35);
+}
+
+.footer-copy {
+    color: rgba(203, 213, 225, 0.8);
 }
 
 /* =========================================================

@@ -1,0 +1,42 @@
+{% with current_name=request.resolver_match.url_name current_ns=request.resolver_match.namespace %}
+<ul class="navbar-nav mx-lg-auto my-3 my-lg-0 gap-lg-1">
+    <li class="nav-item">
+        <a class="nav-link site-nav-link {% if current_name == 'home' and not current_ns %}active{% endif %}"
+           href="{% url 'home' %}"
+           {% if current_name == 'home' and not current_ns %}aria-current="page"{% endif %}>
+            Home
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link site-nav-link" href="{% url 'home' %}#services">
+            Services
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link site-nav-link" href="{% url 'home' %}#how-it-works">
+            How It Works
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link site-nav-link" href="{% url 'home' %}#pricing">
+            Pricing
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link site-nav-link {% if current_ns == 'contact' and current_name == 'contact_us' %}active{% endif %}"
+           href="{% url 'contact:contact_us' %}"
+           {% if current_ns == 'contact' and current_name == 'contact_us' %}aria-current="page"{% endif %}>
+            Contact
+        </a>
+    </li>
+</ul>
+
+<div class="site-nav-actions d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 pt-2 pt-lg-0">
+    <a href="{% url 'customer:login' %}" class="btn btn-sm nav-btn-login">
+        <i class="bi bi-box-arrow-in-right me-1"></i>Login
+    </a>
+    <a href="{% url 'customer:register' %}" class="btn btn-sm btn-primary nav-btn-register">
+        <i class="bi bi-person-plus me-1"></i>Register
+    </a>
+</div>
+{% endwith %}

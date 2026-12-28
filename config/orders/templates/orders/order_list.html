@@ -102,6 +102,13 @@
                                 </a>
                             </td>
                         </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted small">
+                                <i class="bi bi-journal-x fs-3 d-block mb-2 text-secondary"></i>
+                                No orders found.
+                            </td>
+                        </tr>
                         {% endfor %}
                     </tbody>
                 </table>
@@ -115,8 +122,8 @@
             </div>
 
             <div class="panel-card-footer d-flex flex-wrap align-items-center justify-content-between gap-2 small text-muted">
-                <span id="ordersCountLabel">Showing {{ orders|length }} of {{ orders|length }} sample orders</span>
-                <span>Week 1 UI Preview · Static sample data</span>
+                <span id="ordersCountLabel">Showing {{ orders|length }} of {{ orders|length }} orders</span>
+                <span>No orders loaded yet</span>
             </div>
         </div>
     </div>

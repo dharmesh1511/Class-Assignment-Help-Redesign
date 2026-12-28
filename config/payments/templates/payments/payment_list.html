@@ -9,13 +9,13 @@
     {% include 'includes/admin_sidebar.html' with active_page='payment_list' %}
 
     <div class="admin-workspace">
-        {% include 'includes/admin_topbar.html' with page_title='Payment List' page_subtitle='All sample payment transactions (static Week 1 preview)' %}
+        {% include 'includes/admin_topbar.html' with page_title='Payment List' page_subtitle='Payment transaction records' %}
 
         <div class="admin-content">
             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
                 <div>
                     <h1 class="h4 fw-bold text-dark mb-1">Payment Transactions</h1>
-                    <p class="small text-muted mb-0">No Razorpay or live payment gateway is integrated in Week 1.</p>
+                    <p class="small text-muted mb-0">No live payment gateway is integrated yet.</p>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
                     <a href="{% url 'payments:payment_status' %}" class="btn btn-outline-primary btn-sm">
@@ -103,13 +103,20 @@
                                     </a>
                                 </td>
                             </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="8" class="text-center py-5 text-muted small">
+                                    <i class="bi bi-credit-card fs-3 d-block mb-2 text-secondary"></i>
+                                    No payment transactions found.
+                                </td>
+                            </tr>
                             {% endfor %}
                         </tbody>
                     </table>
                 </div>
                 <div class="panel-card-footer d-flex flex-wrap justify-content-between gap-2 small text-muted">
                     <span class="table-count-label" data-table-id="paymentsListTable">Showing {{ payments|length }} of {{ payments|length }} records</span>
-                    <span>Static dummy data · Week 1 structure</span>
+                    <span>No payment records loaded</span>
                 </div>
             </div>
         </div>

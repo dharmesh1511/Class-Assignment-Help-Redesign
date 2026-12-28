@@ -90,13 +90,20 @@
                                     <a href="{% url 'contact:message_detail' msg.id %}" class="btn btn-sm btn-outline-primary text-nowrap">Read</a>
                                 </td>
                             </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-muted small">
+                                    <i class="bi bi-envelope-open fs-3 d-block mb-2 text-secondary"></i>
+                                    No contact messages found.
+                                </td>
+                            </tr>
                             {% endfor %}
                         </tbody>
                     </table>
                 </div>
                 <div class="panel-card-footer d-flex flex-wrap justify-content-between gap-2 small text-muted">
                     <span class="table-count-label" data-table-id="adminMessagesTable">Showing {{ messages|length }} of {{ messages|length }} records</span>
-                    <span>Week 1 Static Preview</span>
+                    <span>No contact messages loaded</span>
                 </div>
             </div>
         </div>

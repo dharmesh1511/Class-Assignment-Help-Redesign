@@ -88,13 +88,20 @@
                                     <a href="{% url 'customer:profile' %}" class="btn btn-sm btn-outline-primary text-nowrap">View</a>
                                 </td>
                             </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="8" class="text-center py-5 text-muted small">
+                                    <i class="bi bi-people fs-3 d-block mb-2 text-secondary"></i>
+                                    No customers found.
+                                </td>
+                            </tr>
                             {% endfor %}
                         </tbody>
                     </table>
                 </div>
                 <div class="panel-card-footer d-flex flex-wrap justify-content-between gap-2 small text-muted">
                     <span class="table-count-label" data-table-id="customersTable">Showing {{ customers|length }} of {{ customers|length }} records</span>
-                    <span>Week 1 Static Preview</span>
+                    <span>No customer records loaded</span>
                 </div>
             </div>
         </div>

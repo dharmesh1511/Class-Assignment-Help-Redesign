@@ -87,13 +87,20 @@
                                     <a href="{% url 'orders:order_detail' order.id %}" class="btn btn-sm btn-outline-primary text-nowrap">Details</a>
                                 </td>
                             </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-center py-5 text-muted small">
+                                    <i class="bi bi-journal-x fs-3 d-block mb-2 text-secondary"></i>
+                                    No orders found.
+                                </td>
+                            </tr>
                             {% endfor %}
                         </tbody>
                     </table>
                 </div>
                 <div class="panel-card-footer d-flex flex-wrap justify-content-between gap-2 small text-muted">
                     <span class="table-count-label" data-table-id="adminOrdersTable">Showing {{ orders|length }} of {{ orders|length }} records</span>
-                    <span>Week 1 Static Preview</span>
+                    <span>No order records loaded</span>
                 </div>
             </div>
         </div>

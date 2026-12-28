@@ -1,0 +1,49 @@
+<footer class="site-footer mt-auto">
+    <div class="footer-accent-bar" aria-hidden="true"></div>
+    <div class="container py-5">
+        <div class="row g-4 justify-content-between">
+            <div class="col-12 col-lg-5">
+                <a class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3" href="{% url 'home' %}">
+                    <span class="brand-mark brand-mark-footer" aria-hidden="true">
+                        <i class="bi bi-mortarboard-fill"></i>
+                    </span>
+                    <span class="fw-bold text-white fs-5">Class Assignment Help</span>
+                </a>
+                <p class="footer-description mb-0">
+                    Reliable, structured academic assignment support designed to help students stay organized, meet deadlines, and learn with confidence.
+                </p>
+            </div>
+
+            <div class="col-6 col-sm-4 col-lg-3">
+                <h2 class="footer-heading">Quick Links</h2>
+                <ul class="list-unstyled footer-link-list mb-0">
+                    <li><a href="{% url 'home' %}" class="footer-link">Home</a></li>
+                    <li><a href="{% url 'home' %}#services" class="footer-link">Services</a></li>
+                    <li><a href="{% url 'home' %}#how-it-works" class="footer-link">How It Works</a></li>
+                    <li><a href="{% url 'home' %}#pricing" class="footer-link">Pricing</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-sm-4 col-lg-3">
+                <h2 class="footer-heading">Account &amp; Support</h2>
+                <ul class="list-unstyled footer-link-list mb-0">
+                    <li><a href="{% url 'customer:login' %}" class="footer-link">Login</a></li>
+                    <li><a href="{% url 'customer:register' %}" class="footer-link">Register</a></li>
+                    <li><a href="{% url 'contact:contact_us' %}" class="footer-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <div class="container py-3 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 text-center text-sm-start">
+            <p class="mb-0 small footer-copy">&copy; 2026 Class Assignment Help. All rights reserved.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3 small">
+                <a href="{% url 'home' %}" class="footer-link">Home</a>
+                <a href="{% url 'customer:login' %}" class="footer-link">Login</a>
+                <a href="{% url 'customer:register' %}" class="footer-link">Register</a>
+                <a href="{% url 'contact:contact_us' %}" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </div>
+</footer>

@@ -78,6 +78,13 @@
                                             </a>
                                         </td>
                                     </tr>
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="6" class="text-center py-5 text-muted small">
+                                            <i class="bi bi-journal-x fs-3 d-block mb-2 text-secondary"></i>
+                                            No orders available yet.
+                                        </td>
+                                    </tr>
                                     {% endfor %}
                                 </tbody>
                             </table>
@@ -91,7 +98,7 @@
                         <div class="d-flex align-items-center justify-content-between mb-3">
                             <div>
                                 <h2 class="h5 fw-semibold text-dark mb-0">Payment Summary</h2>
-                                <p class="small text-muted mb-0">Static Week 1 overview</p>
+                                <p class="small text-muted mb-0">Live database summary coming soon</p>
                             </div>
                             <i class="bi bi-credit-card text-primary fs-5"></i>
                         </div>
@@ -178,6 +185,8 @@
                                     </span>
                                 </div>
                             </div>
+                            {% empty %}
+                            <p class="small text-muted text-center py-4 mb-0">No customers yet.</p>
                             {% endfor %}
                         </div>
                     </div>
@@ -205,6 +214,8 @@
                                     <span class="status-dot"></span>{{ msg.status }}
                                 </span>
                             </a>
+                            {% empty %}
+                            <p class="small text-muted text-center py-4 mb-0">No contact messages yet.</p>
                             {% endfor %}
                         </div>
                     </div>

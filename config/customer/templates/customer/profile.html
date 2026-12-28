@@ -33,11 +33,11 @@
             <!-- Profile Summary Column -->
             <div class="col-12 col-lg-4 d-flex flex-column gap-4">
                 <div class="panel-card text-center">
-                    <div class="panel-avatar-xl mx-auto mb-3">{{ customer.initials }}</div>
-                    <h2 class="h5 fw-bold text-dark mb-1">{{ customer.full_name }}</h2>
-                    <p class="small text-muted mb-2">{{ customer.email }}</p>
-                    <span class="status-badge status-completed mb-3">
-                        <span class="status-dot"></span>Active Student
+                    <div class="panel-avatar-xl mx-auto mb-3">{{ customer.initials|default:"ST" }}</div>
+                    <h2 class="h5 fw-bold text-dark mb-1">{{ customer.full_name|default:"Student Account" }}</h2>
+                    <p class="small text-muted mb-2">{{ customer.email|default:"No email added yet" }}</p>
+                    <span class="status-badge status-inactive mb-3">
+                        <span class="status-dot"></span>Profile Not Set
                     </span>
 
                     <hr class="my-3">
@@ -45,19 +45,19 @@
                     <div class="text-start small">
                         <div class="d-flex justify-content-between py-2 border-bottom">
                             <span class="text-muted">Student ID</span>
-                            <span class="fw-semibold text-dark">{{ customer.student_id }}</span>
+                            <span class="fw-semibold text-dark">{{ customer.student_id|default:"—" }}</span>
                         </div>
                         <div class="d-flex justify-content-between py-2 border-bottom">
                             <span class="text-muted">Institution</span>
-                            <span class="fw-semibold text-dark text-end ms-2">{{ customer.university }}</span>
+                            <span class="fw-semibold text-dark text-end ms-2">{{ customer.university|default:"—" }}</span>
                         </div>
                         <div class="d-flex justify-content-between py-2 border-bottom">
                             <span class="text-muted">Academic Level</span>
-                            <span class="fw-semibold text-dark">{{ customer.academic_level }}</span>
+                            <span class="fw-semibold text-dark">{{ customer.academic_level|default:"—" }}</span>
                         </div>
                         <div class="d-flex justify-content-between py-2">
                             <span class="text-muted">Member Since</span>
-                            <span class="fw-semibold text-dark">{{ customer.member_since }}</span>
+                            <span class="fw-semibold text-dark">{{ customer.member_since|default:"—" }}</span>
                         </div>
                     </div>
                 </div>
@@ -67,13 +67,13 @@
                     <div class="row g-2 text-center">
                         <div class="col-6">
                             <div class="p-3 rounded-3 bg-light">
-                                <div class="fs-4 fw-bold text-primary">12</div>
+                                <div class="fs-4 fw-bold text-primary">0</div>
                                 <div class="small text-muted">Total Orders</div>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="p-3 rounded-3 bg-light">
-                                <div class="fs-4 fw-bold text-success">8</div>
+                                <div class="fs-4 fw-bold text-success">0</div>
                                 <div class="small text-muted">Completed</div>
                             </div>
                         </div>
@@ -87,7 +87,7 @@
                     <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
                         <div>
                             <h2 class="h5 fw-semibold text-dark mb-0">Personal Information</h2>
-                            <p class="small text-muted mb-0">Static preview form — database updates will be enabled in a later milestone.</p>
+                            <p class="small text-muted mb-0">Form preview — database updates will be enabled in a later milestone.</p>
                         </div>
                         <i class="bi bi-person-vcard text-primary fs-4"></i>
                     </div>

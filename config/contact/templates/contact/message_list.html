@@ -9,7 +9,7 @@
     {% include 'includes/admin_sidebar.html' with active_page='contact_messages' %}
 
     <div class="admin-workspace">
-        {% include 'includes/admin_topbar.html' with page_title='Contact Messages' page_subtitle='All sample inquiries submitted through Contact Us' %}
+        {% include 'includes/admin_topbar.html' with page_title='Contact Messages' page_subtitle='Inquiries submitted through Contact Us' %}
 
         <div class="admin-content">
             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
@@ -95,13 +95,20 @@
                                     </a>
                                 </td>
                             </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-muted small">
+                                    <i class="bi bi-envelope-open fs-3 d-block mb-2 text-secondary"></i>
+                                    No contact messages yet.
+                                </td>
+                            </tr>
                             {% endfor %}
                         </tbody>
                     </table>
                 </div>
                 <div class="panel-card-footer d-flex flex-wrap justify-content-between gap-2 small text-muted">
                     <span class="table-count-label" data-table-id="contactMessagesTable">Showing {{ messages|length }} of {{ messages|length }} records</span>
-                    <span>Week 1 Static Preview</span>
+                    <span>No contact messages loaded</span>
                 </div>
             </div>
         </div>
