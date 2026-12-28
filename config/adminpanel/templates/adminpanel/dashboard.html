@@ -80,9 +80,12 @@
                                     </tr>
                                     {% empty %}
                                     <tr>
-                                        <td colspan="6" class="text-center py-5 text-muted small">
-                                            <i class="bi bi-journal-x fs-3 d-block mb-2 text-secondary"></i>
-                                            No orders available yet.
+                                        <td colspan="6" class="p-0">
+                                            <div class="table-empty-state">
+                                                <div class="empty-icon-circle"><i class="bi bi-journal-text"></i></div>
+                                                <h2 class="empty-state-title">No orders yet</h2>
+                                                <p class="empty-state-desc">New student assignment submissions will appear here automatically once connected.</p>
+                                            </div>
                                         </td>
                                     </tr>
                                     {% endfor %}
@@ -186,7 +189,13 @@
                                 </div>
                             </div>
                             {% empty %}
-                            <p class="small text-muted text-center py-4 mb-0">No customers yet.</p>
+                            <div class="text-center py-4 px-2">
+                                <div class="empty-icon-circle mb-2" style="width: 52px; height: 52px; font-size: 1.3rem;">
+                                    <i class="bi bi-people"></i>
+                                </div>
+                                <p class="small fw-semibold text-navy mb-1">No customers yet</p>
+                                <p class="small text-muted mb-0">Registered student accounts will show up here.</p>
+                            </div>
                             {% endfor %}
                         </div>
                     </div>
@@ -215,7 +224,13 @@
                                 </span>
                             </a>
                             {% empty %}
-                            <p class="small text-muted text-center py-4 mb-0">No contact messages yet.</p>
+                            <div class="text-center py-4 px-2">
+                                <div class="empty-icon-circle mb-2" style="width: 52px; height: 52px; font-size: 1.3rem;">
+                                    <i class="bi bi-envelope-open"></i>
+                                </div>
+                                <p class="small fw-semibold text-navy mb-1">No contact messages yet</p>
+                                <p class="small text-muted mb-0">New inquiries from the Contact Us page will appear here.</p>
+                            </div>
                             {% endfor %}
                         </div>
                     </div>

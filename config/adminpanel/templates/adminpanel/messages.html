@@ -92,9 +92,15 @@
                             </tr>
                             {% empty %}
                             <tr>
-                                <td colspan="6" class="text-center py-5 text-muted small">
-                                    <i class="bi bi-envelope-open fs-3 d-block mb-2 text-secondary"></i>
-                                    No contact messages found.
+                                <td colspan="6" class="p-0">
+                                    <div class="table-empty-state">
+                                        <div class="empty-icon-circle"><i class="bi bi-envelope-open"></i></div>
+                                        <h2 class="empty-state-title">No contact messages yet</h2>
+                                        <p class="empty-state-desc mb-3">Inquiries submitted via the Contact Us page will appear here.</p>
+                                        <a href="{% url 'contact:contact_us' %}" class="btn btn-sm btn-outline-primary px-3">
+                                            <i class="bi bi-envelope-plus me-1"></i>Open Contact Form
+                                        </a>
+                                    </div>
                                 </td>
                             </tr>
                             {% endfor %}
@@ -103,7 +109,7 @@
                 </div>
                 <div class="panel-card-footer d-flex flex-wrap justify-content-between gap-2 small text-muted">
                     <span class="table-count-label" data-table-id="adminMessagesTable">Showing {{ messages|length }} of {{ messages|length }} records</span>
-                    <span>No contact messages loaded</span>
+                    <span>Live inbox ready for backend connection</span>
                 </div>
             </div>
         </div>

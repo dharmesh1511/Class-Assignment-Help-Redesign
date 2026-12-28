@@ -105,9 +105,12 @@
                             </tr>
                             {% empty %}
                             <tr>
-                                <td colspan="8" class="text-center py-5 text-muted small">
-                                    <i class="bi bi-credit-card fs-3 d-block mb-2 text-secondary"></i>
-                                    No payment transactions found.
+                                <td colspan="8" class="p-0">
+                                    <div class="table-empty-state">
+                                        <div class="empty-icon-circle"><i class="bi bi-receipt"></i></div>
+                                        <h2 class="empty-state-title">No payment transactions yet</h2>
+                                        <p class="empty-state-desc">Once payment records are available, transaction details and receipts will display here.</p>
+                                    </div>
                                 </td>
                             </tr>
                             {% endfor %}
@@ -116,7 +119,7 @@
                 </div>
                 <div class="panel-card-footer d-flex flex-wrap justify-content-between gap-2 small text-muted">
                     <span class="table-count-label" data-table-id="paymentsListTable">Showing {{ payments|length }} of {{ payments|length }} records</span>
-                    <span>No payment records loaded</span>
+                    <span>Ready for live transactions</span>
                 </div>
             </div>
         </div>
