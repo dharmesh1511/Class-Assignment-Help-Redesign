@@ -2,7 +2,535 @@
 
 {% block title %}Home | Class Assignment Help{% endblock %}
 
+{% block main_class %}p-0{% endblock %}
+
 {% block content %}
-<h1>Welcome to Class Assignment Help</h1>
-<p>Your academic assignment support platform.</p>
+<!-- A. Hero Section -->
+<section class="home-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-12 col-lg-6">
+                <div class="hero-eyebrow mb-3">
+                    <i class="bi bi-stars"></i>
+                    <span>Academic Assignment Support Platform</span>
+                </div>
+                <h1 class="hero-title mb-3">Your Academic Success Starts Here</h1>
+                <p class="hero-subtitle mb-4">
+                    Stay on top of coursework with a clean, organized platform built to help students request academic guidance, manage deadlines, and track assignment progress in one place.
+                </p>
+                <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-3 mb-4">
+                    <a href="{% url 'customer:register' %}" class="btn btn-primary btn-lg hero-cta-primary d-inline-flex align-items-center justify-content-center gap-2">
+                        <span>Get Started</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="{% url 'customer:login' %}" class="btn btn-lg hero-cta-secondary d-inline-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        <span>Login</span>
+                    </a>
+                </div>
+                <div class="d-flex flex-wrap gap-4 hero-trust-row">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill text-accent"></i>
+                        <span>Clear Step-by-Step Workflow</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill text-accent"></i>
+                        <span>Responsive Student Portal</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-visual-orb hero-orb-blue"></div>
+                    <div class="hero-visual-orb hero-orb-teal"></div>
+
+                    <div class="hero-mockup-card">
+                        <div class="hero-mockup-header d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="hero-mockup-icon">
+                                    <i class="bi bi-mortarboard-fill"></i>
+                                </span>
+                                <div>
+                                    <div class="fw-bold text-navy small lh-sm">Assignment Workspace</div>
+                                    <div class="text-muted" style="font-size: 0.72rem;">Structured Student Portal</div>
+                                </div>
+                            </div>
+                            <span class="hero-pill-active">
+                                <span class="hero-pill-dot"></span>Active
+                            </span>
+                        </div>
+
+                        <div class="hero-mockup-body">
+                            <div class="hero-task-row">
+                                <div class="hero-task-icon bg-primary-subtle text-primary">
+                                    <i class="bi bi-file-earmark-text"></i>
+                                </div>
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="fw-semibold text-navy small">Research &amp; Outlining</div>
+                                    <div class="hero-progress-bar mt-1">
+                                        <span style="width: 85%;"></span>
+                                    </div>
+                                </div>
+                                <i class="bi bi-check-circle-fill text-accent"></i>
+                            </div>
+
+                            <div class="hero-task-row">
+                                <div class="hero-task-icon hero-icon-teal">
+                                    <i class="bi bi-journal-check"></i>
+                                </div>
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="fw-semibold text-navy small">Structured Writing Support</div>
+                                    <div class="hero-progress-bar mt-1">
+                                        <span class="bar-teal" style="width: 68%;"></span>
+                                    </div>
+                                </div>
+                                <i class="bi bi-clock-history text-primary"></i>
+                            </div>
+
+                            <div class="hero-task-row mb-0">
+                                <div class="hero-task-icon bg-light text-navy">
+                                    <i class="bi bi-clipboard2-check"></i>
+                                </div>
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="fw-semibold text-navy small">Review &amp; Formatting</div>
+                                    <div class="hero-progress-bar mt-1">
+                                        <span style="width: 48%;"></span>
+                                    </div>
+                                </div>
+                                <i class="bi bi-arrow-right-circle text-muted"></i>
+                            </div>
+                        </div>
+
+                        <div class="hero-mockup-footer d-flex flex-wrap gap-2">
+                            <span class="hero-subject-tag"><i class="bi bi-book me-1"></i>Essays</span>
+                            <span class="hero-subject-tag"><i class="bi bi-cpu me-1"></i>Technical</span>
+                            <span class="hero-subject-tag"><i class="bi bi-bar-chart me-1"></i>Case Studies</span>
+                            <span class="hero-subject-tag"><i class="bi bi-easel me-1"></i>Reports</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-float-card hero-float-top">
+                        <span class="hero-float-icon bg-primary text-white">
+                            <i class="bi bi-calendar2-check"></i>
+                        </span>
+                        <div>
+                            <div class="fw-bold text-navy" style="font-size: 0.78rem;">Deadline Focused</div>
+                            <div class="text-muted" style="font-size: 0.68rem;">Organized milestones</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-float-card hero-float-bottom">
+                        <span class="hero-float-icon bg-accent text-white">
+                            <i class="bi bi-chat-dots-fill"></i>
+                        </span>
+                        <div>
+                            <div class="fw-bold text-navy" style="font-size: 0.78rem;">Direct Support</div>
+                            <div class="text-muted" style="font-size: 0.68rem;">Easy inquiry form</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- B. Introduction Section -->
+<section class="home-section home-intro-section">
+    <div class="container">
+        <div class="intro-card">
+            <div class="row align-items-center g-4">
+                <div class="col-12 col-lg-7">
+                    <span class="section-eyebrow">About Class Assignment Help</span>
+                    <h2 class="section-title mt-2 mb-3">A Simpler Way to Manage Academic Assignment Support</h2>
+                    <p class="section-lead mb-0">
+                        Class Assignment Help brings together student account access, organized order tracking, and direct support communication in one streamlined web platform. Whether you are balancing coursework, reports, or research tasks, everything stays clear, accessible, and easy to follow from start to finish.
+                    </p>
+                </div>
+                <div class="col-12 col-lg-5">
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-4 col-lg-12">
+                            <div class="intro-pill-item">
+                                <span class="intro-pill-icon"><i class="bi bi-layers"></i></span>
+                                <div>
+                                    <div class="fw-semibold text-navy small">All-in-One Workspace</div>
+                                    <div class="text-muted" style="font-size: 0.8rem;">Orders, profile, and inquiries in one place.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-4 col-lg-12">
+                            <div class="intro-pill-item">
+                                <span class="intro-pill-icon intro-icon-teal"><i class="bi bi-eye"></i></span>
+                                <div>
+                                    <div class="fw-semibold text-navy small">Clear Progress Tracking</div>
+                                    <div class="text-muted" style="font-size: 0.8rem;">Follow updates through a simple status workflow.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-4 col-lg-12">
+                            <div class="intro-pill-item">
+                                <span class="intro-pill-icon"><i class="bi bi-shield-check"></i></span>
+                                <div>
+                                    <div class="fw-semibold text-navy small">Student-First Design</div>
+                                    <div class="text-muted" style="font-size: 0.8rem;">Clean layout built for desktop, tablet, and mobile.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- C. Services Section -->
+<section class="home-section" id="services">
+    <div class="container">
+        <div class="section-header text-center mx-auto mb-5">
+            <span class="section-eyebrow">General Service Highlights</span>
+            <h2 class="section-title mt-2 mb-2">Support Across Common Academic Needs</h2>
+            <p class="section-lead mb-0">
+                General highlights of the academic assignment support areas this platform is designed to help students organize and manage.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="home-card service-card h-100">
+                    <div class="home-card-icon icon-blue mb-3">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <h3 class="h5 fw-bold text-navy mb-2">Essay &amp; Written Support</h3>
+                    <p class="text-muted small mb-0">
+                        Structured guidance for organizing arguments, outlines, and academic essays clearly and cohesively.
+                    </p>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="home-card service-card h-100">
+                    <div class="home-card-icon icon-teal mb-3">
+                        <i class="bi bi-search"></i>
+                    </div>
+                    <h3 class="h5 fw-bold text-navy mb-2">Research &amp; Literature Reviews</h3>
+                    <p class="text-muted small mb-0">
+                        Support for planning topic scopes, synthesizing scholarly sources, and structuring review summaries.
+                    </p>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="home-card service-card h-100">
+                    <div class="home-card-icon icon-navy mb-3">
+                        <i class="bi bi-diagram-3"></i>
+                    </div>
+                    <h3 class="h5 fw-bold text-navy mb-2">Case Study Analysis</h3>
+                    <p class="text-muted small mb-0">
+                        Organized frameworks for breaking down real-world scenarios, findings, and academic recommendations.
+                    </p>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="home-card service-card h-100">
+                    <div class="home-card-icon icon-teal mb-3">
+                        <i class="bi bi-code-square"></i>
+                    </div>
+                    <h3 class="h5 fw-bold text-navy mb-2">Technical &amp; Coursework Help</h3>
+                    <p class="text-muted small mb-0">
+                        General assistance for structuring technical assignments, problem sets, and project documentation.
+                    </p>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="home-card service-card h-100">
+                    <div class="home-card-icon icon-blue mb-3">
+                        <i class="bi bi-check2-all"></i>
+                    </div>
+                    <h3 class="h5 fw-bold text-navy mb-2">Editing &amp; Formatting Review</h3>
+                    <p class="text-muted small mb-0">
+                        Help polishing clarity, consistency, and citation formatting styles such as APA, MLA, IEEE, or Harvard.
+                    </p>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="home-card service-card h-100">
+                    <div class="home-card-icon icon-navy mb-3">
+                        <i class="bi bi-easel2"></i>
+                    </div>
+                    <h3 class="h5 fw-bold text-navy mb-2">Reports &amp; Presentations</h3>
+                    <p class="text-muted small mb-0">
+                        Clean structuring support for academic project reports, summaries, and presentation decks.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- D. Why Choose Us Section -->
+<section class="home-section home-section-white">
+    <div class="container">
+        <div class="section-header text-center mx-auto mb-5">
+            <span class="section-eyebrow">Why Choose Us</span>
+            <h2 class="section-title mt-2 mb-2">Built Around Clarity, Reliability, and Simplicity</h2>
+            <p class="section-lead mb-0">
+                Every part of the platform is designed to make managing assignment support straightforward and stress-free.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon icon-blue mb-3">
+                        <i class="bi bi-speedometer2"></i>
+                    </div>
+                    <h3 class="h6 fw-bold text-navy mb-2">Organized Dashboard</h3>
+                    <p class="small text-muted mb-0">
+                        Review orders, deadlines, and account details from a clean, dedicated student panel.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon icon-teal mb-3">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                    <h3 class="h6 fw-bold text-navy mb-2">Deadline Focus</h3>
+                    <p class="small text-muted mb-0">
+                        Keep submission timelines visible at every step so you always know what comes next.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon icon-navy mb-3">
+                        <i class="bi bi-chat-square-text"></i>
+                    </div>
+                    <h3 class="h6 fw-bold text-navy mb-2">Direct Communication</h3>
+                    <p class="small text-muted mb-0">
+                        Reach out anytime through the contact page for questions, clarifications, or pricing inquiries.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="feature-card h-100">
+                    <div class="feature-icon icon-blue mb-3">
+                        <i class="bi bi-phone"></i>
+                    </div>
+                    <h3 class="h6 fw-bold text-navy mb-2">Mobile Friendly</h3>
+                    <p class="small text-muted mb-0">
+                        Access your workspace smoothly across laptops, tablets, and smartphones.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- E. How It Works Section -->
+<section class="home-section" id="how-it-works">
+    <div class="container">
+        <div class="section-header text-center mx-auto mb-5">
+            <span class="section-eyebrow">How It Works</span>
+            <h2 class="section-title mt-2 mb-2">Four Simple Steps to Stay Organized</h2>
+            <p class="section-lead mb-0">
+                Get started quickly and follow your academic requests through a clear, structured process.
+            </p>
+        </div>
+
+        <div class="row g-4 process-row">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="process-card h-100">
+                    <div class="process-number">01</div>
+                    <div class="process-icon mb-3"><i class="bi bi-person-plus"></i></div>
+                    <h3 class="h6 fw-bold text-navy mb-2">Create Your Account</h3>
+                    <p class="small text-muted mb-0">
+                        Register to set up your student profile and access the dashboard layout.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="process-card h-100">
+                    <div class="process-number">02</div>
+                    <div class="process-icon mb-3"><i class="bi bi-compass"></i></div>
+                    <h3 class="h6 fw-bold text-navy mb-2">Explore Assignment Support</h3>
+                    <p class="small text-muted mb-0">
+                        Review the support categories and choose the guidance that matches your coursework.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="process-card h-100">
+                    <div class="process-number">03</div>
+                    <div class="process-icon mb-3"><i class="bi bi-send"></i></div>
+                    <h3 class="h6 fw-bold text-navy mb-2">Submit Your Request</h3>
+                    <p class="small text-muted mb-0">
+                        Share your topic details, academic level, and deadline expectations with our team.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="process-card h-100">
+                    <div class="process-number">04</div>
+                    <div class="process-icon mb-3"><i class="bi bi-graph-up-arrow"></i></div>
+                    <h3 class="h6 fw-bold text-navy mb-2">Track Your Progress</h3>
+                    <p class="small text-muted mb-0">
+                        Monitor assignment updates and status milestones from your organized orders view.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- F. Pricing CTA Section -->
+<section class="home-section pt-2" id="pricing">
+    <div class="container">
+        <div class="pricing-cta-card">
+            <div class="row align-items-center g-4">
+                <div class="col-12 col-lg-8">
+                    <span class="pricing-eyebrow mb-2">
+                        <i class="bi bi-receipt me-1"></i>Custom Quotes
+                    </span>
+                    <h2 class="h2 fw-bold text-white mb-2">Tailored Pricing for Your Assignment</h2>
+                    <p class="pricing-copy mb-0">
+                        Because every academic task is unique, pricing depends on your subject, assignment scope, academic level, and deadline. Reach out to our team for a clear, custom quote before getting started.
+                    </p>
+                </div>
+                <div class="col-12 col-lg-4 text-lg-end">
+                    <a href="{% url 'contact:contact_us' %}" class="btn btn-light btn-lg pricing-cta-btn d-inline-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-envelope"></i>
+                        <span>Contact for Pricing</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- G. FAQ Preview Section -->
+<section class="home-section home-section-white" id="faqs">
+    <div class="container">
+        <div class="section-header text-center mx-auto mb-5">
+            <span class="section-eyebrow">FAQs</span>
+            <h2 class="section-title mt-2 mb-2">Frequently Asked Questions</h2>
+            <p class="section-lead mb-0">
+                Quick answers to common questions about using Class Assignment Help.
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-9">
+                <div class="accordion faq-accordion" id="homeFaqAccordion">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeadingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
+                                How do I get started on Class Assignment Help?
+                            </button>
+                        </h3>
+                        <div id="faqCollapseOne" class="accordion-collapse collapse show"
+                             aria-labelledby="faqHeadingOne" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body">
+                                Click the <strong>Get Started</strong> or <strong>Register</strong> button to open the registration page, or use <strong>Login</strong> if you already have an account. You can also reach out directly through the Contact page with your assignment inquiry.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeadingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faqCollapseTwo" aria-expanded="false" aria-controls="faqCollapseTwo">
+                                How is pricing determined for an assignment?
+                            </button>
+                        </h3>
+                        <div id="faqCollapseTwo" class="accordion-collapse collapse"
+                             aria-labelledby="faqHeadingTwo" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body">
+                                There are no fixed one-size-fits-all plans. Quotes depend on the topic complexity, length, academic level, and requested timeline. Please use the <strong>Contact for Pricing</strong> button to share your details and request an estimate.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeadingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faqCollapseThree" aria-expanded="false" aria-controls="faqCollapseThree">
+                                How can I track the progress of my assignment?
+                            </button>
+                        </h3>
+                        <div id="faqCollapseThree" class="accordion-collapse collapse"
+                             aria-labelledby="faqHeadingThree" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body">
+                                The platform includes a dedicated student dashboard and orders view designed to show your assignment list, status milestones, and upcoming deadlines cleanly in one workspace.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeadingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faqCollapseFour" aria-expanded="false" aria-controls="faqCollapseFour">
+                                What types of academic assignments can I inquire about?
+                            </button>
+                        </h3>
+                        <div id="faqCollapseFour" class="accordion-collapse collapse"
+                             aria-labelledby="faqHeadingFour" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body">
+                                You can inquire about common academic work such as essays, research and literature reviews, case studies, technical coursework, editing and citation formatting, and project reports or presentations.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeadingFive">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faqCollapseFive" aria-expanded="false" aria-controls="faqCollapseFive">
+                                How can I contact the team if I have questions?
+                            </button>
+                        </h3>
+                        <div id="faqCollapseFive" class="accordion-collapse collapse"
+                             aria-labelledby="faqHeadingFive" data-bs-parent="#homeFaqAccordion">
+                            <div class="accordion-body">
+                                Visit the <a href="{% url 'contact:contact_us' %}" class="text-primary fw-medium text-decoration-none">Contact Us</a> page and submit your name, email, subject, and message so the team can review your question.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- H. Contact CTA Section -->
+<section class="home-section home-final-cta">
+    <div class="container">
+        <div class="final-cta-card text-center mx-auto">
+            <span class="section-eyebrow">Ready When You Are</span>
+            <h2 class="display-6 fw-bold text-navy mt-2 mb-3">Need Help With Your Assignment?</h2>
+            <p class="section-lead mx-auto mb-4" style="max-width: 560px;">
+                Reach out with your questions or create your account to explore the Class Assignment Help platform today.
+            </p>
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                <a href="{% url 'contact:contact_us' %}" class="btn btn-primary btn-lg px-4 d-inline-flex align-items-center justify-content-center gap-2 hero-cta-primary">
+                    <i class="bi bi-envelope"></i>
+                    <span>Contact Us</span>
+                </a>
+                <a href="{% url 'customer:register' %}" class="btn btn-lg px-4 hero-cta-secondary d-inline-flex align-items-center justify-content-center gap-2">
+                    <i class="bi bi-person-plus"></i>
+                    <span>Register</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
