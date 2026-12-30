@@ -41,7 +41,7 @@ def admin_login(request):
         next_url = ''
 
     if request.method == 'GET' and is_admin_staff(request.user):
-        return redirect(next_url or reverse('adminpanel:dashboard'))
+        return redirect(next_url or reverse('dashboard:dashboard'))
 
     errors = []
     field_errors = {}
@@ -74,7 +74,7 @@ def admin_login(request):
                 else:
                     # Expire session when the browser closes
                     request.session.set_expiry(0)
-                return redirect(next_url or reverse('adminpanel:dashboard'))
+                return redirect(next_url or reverse('dashboard:dashboard'))
 
     context = {
         'errors': errors,
@@ -83,14 +83,14 @@ def admin_login(request):
         'remember_me': remember_me,
         'next': next_url,
     }
-    return render(request, 'adminpanel/login.html', context)
+    return render(request, 'dashboard/login.html', context)
 
 
 @require_POST
 def admin_logout(request):
     logout(request)
     messages.success(request, 'You have been logged out securely.')
-    return redirect('adminpanel:login')
+    return redirect('dashboard:login')
 
 
 @staff_required
@@ -136,7 +136,7 @@ def dashboard(request):
         'payment_summary': payment_summary,
         'recent_messages': MESSAGES[:3],
     }
-    return render(request, 'adminpanel/dashboard.html', context)
+    return render(request, 'dashboard/dashboard.html', context)
 
 
 @staff_required
@@ -150,7 +150,7 @@ def manage_customers(request):
         'customers': CUSTOMERS,
         'counts': counts,
     }
-    return render(request, 'adminpanel/customers.html', context)
+    return render(request, 'dashboard/customers.html', context)
 
 
 @staff_required
@@ -166,7 +166,7 @@ def manage_orders(request):
         'orders': ORDERS,
         'counts': counts,
     }
-    return render(request, 'adminpanel/orders.html', context)
+    return render(request, 'dashboard/orders.html', context)
 
 
 @staff_required
@@ -175,7 +175,7 @@ def manage_payments(request):
         'payments': PAYMENTS,
         'summary': compute_payment_summary(),
     }
-    return render(request, 'adminpanel/payments.html', context)
+    return render(request, 'dashboard/payments.html', context)
 
 
 @staff_required
@@ -184,4 +184,4 @@ def manage_messages(request):
         'messages': MESSAGES,
         'counts': compute_message_counts(),
     }
-    return render(request, 'adminpanel/messages.html', context)
+    return render(request, 'dashboard/messages.html', context)

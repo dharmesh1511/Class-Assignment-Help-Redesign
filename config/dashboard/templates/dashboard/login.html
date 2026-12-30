@@ -34,7 +34,7 @@
             {% endfor %}
         {% endif %}
 
-        <form method="post" action="{% url 'adminpanel:login' %}" novalidate>
+        <form method="post" action="{% url 'dashboard:login' %}" novalidate>
             {% csrf_token %}
             {% if next %}
             <input type="hidden" name="next" value="{{ next }}">

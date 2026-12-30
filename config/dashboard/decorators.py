@@ -18,7 +18,7 @@ def staff_required(view_func):
         if is_admin_staff(request.user):
             return view_func(request, *args, **kwargs)
 
-        login_url = reverse('adminpanel:login')
+        login_url = reverse('dashboard:login')
         if request.user.is_authenticated:
             messages.error(
                 request,

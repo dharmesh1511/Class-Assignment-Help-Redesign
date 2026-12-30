@@ -1,7 +1,7 @@
 from django.http import Http404
 from django.shortcuts import render
 
-from adminpanel.decorators import staff_required
+from dashboard.decorators import staff_required
 
 
 PAYMENTS = []

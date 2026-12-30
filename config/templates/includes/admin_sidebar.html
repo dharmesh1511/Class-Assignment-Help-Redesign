@@ -1,7 +1,7 @@
 {% with active=active_page|default:'' %}
 <aside class="admin-sidebar d-none d-lg-flex flex-column">
     <div class="admin-sidebar-brand mb-4">
-        <a href="{% url 'adminpanel:dashboard' %}" class="d-flex align-items-center gap-2 text-decoration-none">
+        <a href="{% url 'dashboard:dashboard' %}" class="d-flex align-items-center gap-2 text-decoration-none">
             <span class="admin-brand-icon"><i class="bi bi-shield-check"></i></span>
             <div>
                 <div class="fw-bold text-white lh-sm" style="font-size: 0.95rem;">Admin Panel</div>
@@ -12,27 +12,27 @@
 
     <div class="admin-nav-label">Management</div>
     <nav class="nav flex-column gap-1 mb-4" aria-label="Admin panel navigation">
-        <a href="{% url 'adminpanel:dashboard' %}"
+        <a href="{% url 'dashboard:dashboard' %}"
            class="admin-nav-link {% if active == 'dashboard' %}active{% endif %}">
             <i class="bi bi-speedometer2"></i>
             <span>Dashboard</span>
         </a>
-        <a href="{% url 'adminpanel:customers' %}"
+        <a href="{% url 'dashboard:customers' %}"
            class="admin-nav-link {% if active == 'customers' %}active{% endif %}">
             <i class="bi bi-people"></i>
             <span>Manage Customers</span>
         </a>
-        <a href="{% url 'adminpanel:orders' %}"
+        <a href="{% url 'dashboard:orders' %}"
            class="admin-nav-link {% if active == 'orders' %}active{% endif %}">
             <i class="bi bi-journal-text"></i>
             <span>Manage Orders</span>
         </a>
-        <a href="{% url 'adminpanel:payments' %}"
+        <a href="{% url 'dashboard:payments' %}"
            class="admin-nav-link {% if active == 'payments' %}active{% endif %}">
             <i class="bi bi-credit-card"></i>
             <span>Manage Payments</span>
         </a>
-        <a href="{% url 'adminpanel:messages' %}"
+        <a href="{% url 'dashboard:messages' %}"
            class="admin-nav-link {% if active == 'messages' %}active{% endif %}">
             <i class="bi bi-chat-left-text"></i>
             <span>Contact Messages</span>
@@ -75,7 +75,7 @@
     </nav>
 
     <div class="mt-auto pt-4">
-        <form method="post" action="{% url 'adminpanel:logout' %}" class="mb-3">
+        <form method="post" action="{% url 'dashboard:logout' %}" class="mb-3">
             {% csrf_token %}
             <button type="submit" class="admin-logout-btn w-100">
                 <i class="bi bi-box-arrow-right"></i>
@@ -109,19 +109,19 @@
     <div class="offcanvas-body d-flex flex-column">
         <div class="admin-nav-label">Management</div>
         <nav class="nav flex-column gap-1 mb-4">
-            <a href="{% url 'adminpanel:dashboard' %}" class="admin-nav-link {% if active == 'dashboard' %}active{% endif %}">
+            <a href="{% url 'dashboard:dashboard' %}" class="admin-nav-link {% if active == 'dashboard' %}active{% endif %}">
                 <i class="bi bi-speedometer2"></i><span>Dashboard</span>
             </a>
-            <a href="{% url 'adminpanel:customers' %}" class="admin-nav-link {% if active == 'customers' %}active{% endif %}">
+            <a href="{% url 'dashboard:customers' %}" class="admin-nav-link {% if active == 'customers' %}active{% endif %}">
                 <i class="bi bi-people"></i><span>Manage Customers</span>
             </a>
-            <a href="{% url 'adminpanel:orders' %}" class="admin-nav-link {% if active == 'orders' %}active{% endif %}">
+            <a href="{% url 'dashboard:orders' %}" class="admin-nav-link {% if active == 'orders' %}active{% endif %}">
                 <i class="bi bi-journal-text"></i><span>Manage Orders</span>
             </a>
-            <a href="{% url 'adminpanel:payments' %}" class="admin-nav-link {% if active == 'payments' %}active{% endif %}">
+            <a href="{% url 'dashboard:payments' %}" class="admin-nav-link {% if active == 'payments' %}active{% endif %}">
                 <i class="bi bi-credit-card"></i><span>Manage Payments</span>
             </a>
-            <a href="{% url 'adminpanel:messages' %}" class="admin-nav-link {% if active == 'messages' %}active{% endif %}">
+            <a href="{% url 'dashboard:messages' %}" class="admin-nav-link {% if active == 'messages' %}active{% endif %}">
                 <i class="bi bi-chat-left-text"></i><span>Contact Messages</span>
             </a>
         </nav>
@@ -153,7 +153,7 @@
         </nav>
 
         <div class="mt-auto pt-3">
-            <form method="post" action="{% url 'adminpanel:logout' %}">
+            <form method="post" action="{% url 'dashboard:logout' %}">
                 {% csrf_token %}
                 <button type="submit" class="admin-logout-btn w-100">
                     <i class="bi bi-box-arrow-right"></i>

@@ -41,7 +41,7 @@
                                 <h1 class="h5 fw-semibold text-dark mb-0">Recent Orders</h1>
                                 <p class="small text-muted mb-0">Latest student assignment submissions</p>
                             </div>
-                            <a href="{% url 'adminpanel:orders' %}" class="btn btn-sm btn-light border text-primary fw-medium">
+                            <a href="{% url 'dashboard:orders' %}" class="btn btn-sm btn-light border text-primary fw-medium">
                                 Manage Orders <i class="bi bi-arrow-right ms-1"></i>
                             </a>
                         </div>
@@ -151,7 +151,7 @@
                         </div>
 
                         <div class="d-grid gap-2 mt-auto">
-                            <a href="{% url 'adminpanel:payments' %}" class="btn btn-primary btn-sm">Manage Payments</a>
+                            <a href="{% url 'dashboard:payments' %}" class="btn btn-primary btn-sm">Manage Payments</a>
                             <a href="{% url 'payments:payment_status' %}" class="btn btn-outline-secondary btn-sm">View Payment Status</a>
                         </div>
                     </div>
@@ -167,7 +167,7 @@
                                 <h2 class="h5 fw-semibold text-dark mb-0">Customer Summary</h2>
                                 <p class="small text-muted mb-0">Recently active students</p>
                             </div>
-                            <a href="{% url 'adminpanel:customers' %}" class="small fw-semibold text-primary text-decoration-none">
+                            <a href="{% url 'dashboard:customers' %}" class="small fw-semibold text-primary text-decoration-none">
                                 View all <i class="bi bi-arrow-right"></i>
                             </a>
                         </div>
@@ -208,7 +208,7 @@
                                 <h2 class="h5 fw-semibold text-dark mb-0">Recent Contact Messages</h2>
                                 <p class="small text-muted mb-0">Latest student inquiries</p>
                             </div>
-                            <a href="{% url 'adminpanel:messages' %}" class="small fw-semibold text-primary text-decoration-none">
+                            <a href="{% url 'dashboard:messages' %}" class="small fw-semibold text-primary text-decoration-none">
                                 View all <i class="bi bi-arrow-right"></i>
                             </a>
                         </div>
